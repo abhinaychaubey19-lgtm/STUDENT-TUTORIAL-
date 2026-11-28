@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LAKSHAY TUTORIAL | PREMIUM LEARNING PORTAL</title>
+    <title>LAKSHAY TUTORIAL | LEARNING PORTAL</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -26,6 +26,7 @@
             --grad-gold: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
             --grad-blue: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
             --grad-green: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --grad-purple: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
             --shadow-card: 0 20px 44px rgba(0, 0, 0, 0.6);
         }
 
@@ -300,27 +301,69 @@
         .dots-container .dot { width: 8px; height: 8px; background: #334155; border-radius: 999px; transition: 0.3s; cursor: pointer; }
         .dots-container .dot.active { background: var(--accent-gold-light); width: 24px; }
 
-        /* ================= QUICK ACCESS STRIP ================= */
-        .quick-strip {
-            max-width: 1220px; margin: 18px auto 8px; padding: 0 5%;
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+        /* ================= CAREERWILL-STYLE STUDY HUB BOXES ================= */
+        .hub-section {
+            max-width: 1220px; margin: 22px auto 6px; padding: 0 5%;
         }
-        .quick-tile {
-            background: linear-gradient(160deg, var(--bg-surface-2), var(--bg-surface));
-            border: 1px solid var(--border-subtle); border-radius: 16px; padding: 14px 8px;
-            text-decoration: none; color: var(--text-primary);
-            display: flex; flex-direction: column; align-items: center; gap: 8px;
-            transition: 0.25s; cursor: pointer;
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
         }
-        .quick-tile:hover { transform: translateY(-3px); border-color: rgba(251, 191, 36, 0.45); }
-        .quick-tile .icon-box {
-            width: 42px; height: 42px; border-radius: 12px; display: flex; justify-content: center; align-items: center;
-            font-size: 1.15rem; color: #fff;
+        @media (min-width: 768px) {
+            .hub-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
         }
-        .quick-tile span { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.5px; text-align: center; }
+        .hub-box {
+            background: linear-gradient(155deg, rgba(23, 34, 66, 0.92), rgba(11, 16, 33, 0.96));
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 18px;
+            padding: 16px 14px;
+            text-decoration: none;
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+        .hub-box:hover {
+            transform: translateY(-4px);
+            border-color: rgba(251, 191, 36, 0.55);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+        }
+        .hub-box-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .hub-icon-badge {
+            width: 44px; height: 44px; border-radius: 13px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.2rem; color: #fff;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+        }
+        .hub-pill {
+            font-size: 0.58rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+            background: rgba(251, 191, 36, 0.14); color: var(--accent-gold-light);
+            border: 1px solid rgba(251, 191, 36, 0.32); letter-spacing: 0.7px;
+        }
+        .hub-box h3 {
+            font-size: 1.15rem; font-weight: 700; color: #fff; line-height: 1.15;
+        }
+        .hub-box p {
+            font-size: 0.64rem; color: var(--text-secondary); font-weight: 600; line-height: 1.35; margin-top: 3px;
+        }
+        .hub-box-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.68rem; font-weight: 800; color: var(--accent-gold-light);
+            padding-top: 8px; border-top: 1px dashed rgba(148, 163, 184, 0.16);
+        }
 
         /* ================= COURSES SECTION ================= */
-        .courses-section { padding: 18px 5% 50px; max-width: 1220px; margin: 0 auto; }
+        .courses-section { padding: 20px 5% 50px; max-width: 1220px; margin: 0 auto; }
         .section-top {
             display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
             gap: 14px; margin-bottom: 22px;
@@ -341,8 +384,8 @@
 
         .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 26px; align-items: start; }
 
-        /* ================= A4 COURSE CARD WITH TRUE 900x450px BANNER ================= */
-        .a4-course-card {
+        /* ================= LIVE COURSE CARD ================= */
+        .live-course-card {
             background: linear-gradient(170deg, #16203d 0%, #0b1021 55%, #060913 100%);
             border-radius: 22px;
             border: 1.5px solid rgba(251, 191, 36, 0.28);
@@ -353,13 +396,13 @@
             flex-direction: column;
             transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
         }
-        .a4-course-card:hover {
+        .live-course-card:hover {
             transform: translateY(-4px);
             border-color: rgba(251, 191, 36, 0.6);
             box-shadow: 0 24px 52px rgba(245, 158, 11, 0.14);
         }
 
-        .a4-sheet-top {
+        .course-sheet-top {
             padding: 12px 16px;
             display: flex;
             justify-content: space-between;
@@ -367,16 +410,15 @@
             border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
             background: rgba(5, 8, 17, 0.45);
         }
-        .a4-format-tag {
+        .course-format-tag {
             font-family: 'Oswald', sans-serif;
-            font-size: 0.68rem;
+            font-size: 0.72rem;
             letter-spacing: 1px;
-            color: var(--text-secondary);
+            color: var(--accent-gold-light);
             display: flex;
             align-items: center;
             gap: 6px;
         }
-        .a4-format-tag b { color: var(--accent-gold-light); }
 
         .badge-live {
             background: rgba(239, 68, 68, 0.92); color: #fff;
@@ -385,13 +427,12 @@
         }
         .badge-live i { font-size: 0.42rem; animation: blinkDot 1.4s infinite; }
 
-        /* Exact 900x450 (2:1) Banner Scroller */
-        .banner-900-stage {
+        .course-banner-stage {
             padding: 12px 14px 6px;
         }
-        .banner-900-scroller {
+        .course-banner-scroller {
             width: 100%;
-            aspect-ratio: 900 / 450;
+            aspect-ratio: 2 / 1;
             border-radius: 14px;
             overflow-x: auto;
             overflow-y: hidden;
@@ -402,33 +443,33 @@
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
             background: #04060d;
         }
-        .banner-900-scroller::-webkit-scrollbar { display: none; }
-        .banner-900-track {
+        .course-banner-scroller::-webkit-scrollbar { display: none; }
+        .course-banner-track {
             display: flex;
             width: 200%;
             height: 100%;
         }
-        .banner-900-slide {
+        .course-banner-slide {
             width: 50%;
             height: 100%;
             flex-shrink: 0;
             scroll-snap-align: start;
         }
-        .banner-900-slide img {
+        .course-banner-slide img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
         }
 
-        .banner-900-meta-bar {
+        .course-banner-meta-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-top: 8px;
             padding: 0 2px;
         }
-        .banner-900-pill {
+        .course-banner-pill {
             font-size: 0.6rem;
             font-weight: 800;
             color: var(--accent-gold-light);
@@ -444,7 +485,7 @@
         }
         .course-slider-dots .dot.active { background: var(--accent-gold-light); width: 20px; }
 
-        .a4-card-body {
+        .course-card-body {
             padding: 10px 16px 18px;
             display: flex;
             flex-direction: column;
@@ -782,7 +823,7 @@
             <li><a href="https://www.youtube.com/@abhinaypratapmaths" target="_blank"><i class="fab fa-youtube" style="background: rgba(239,68,68,0.18); color: #ef4444;"></i> YOUTUBE CHANNEL</a></li>
             <li><a href="t.html" onclick="toggleMenu()"><i class="fas fa-user-tie"></i> FACULTY</a></li>
             <li><a href="pdf.html" onclick="toggleMenu()"><i class="fas fa-file-pdf"></i> PDF MATERIAL</a></li>
-            <li><a href="e.html" onclick="toggleMenu()"><i class="fas fa-book-open"></i> E-BOOK STORE</a></li>
+            <li><a href="w.html" onclick="toggleMenu()"><i class="fas fa-book-open"></i> E-BOOK STORE</a></li>
         </ul>
 
         <div class="sidebar-section-title">LEGAL & POLICIES</div>
@@ -849,32 +890,77 @@
         </div>
     </section>
 
-    <!-- QUICK ACCESS STRIP -->
-    <section class="quick-strip">
-        <a href="e.html" class="quick-tile">
-            <div class="icon-box" style="background: linear-gradient(135deg, #f59e0b, #d97706);"><i class="fas fa-book-open"></i></div>
-            <span>E-BOOKS</span>
-        </a>
-        <a href="pdf.html" class="quick-tile">
-            <div class="icon-box" style="background: linear-gradient(135deg, #ef4444, #dc2626);"><i class="fas fa-file-pdf"></i></div>
-            <span>PDF NOTES</span>
-        </a>
-        <a href="t.html" class="quick-tile">
-            <div class="icon-box" style="background: linear-gradient(135deg, #3b82f6, #4f46e5);"><i class="fas fa-user-tie"></i></div>
-            <span>FACULTY</span>
-        </a>
-        <a href="https://www.youtube.com/@abhinaypratapmaths" target="_blank" class="quick-tile">
-            <div class="icon-box" style="background: linear-gradient(135deg, #10b981, #059669);"><i class="fab fa-youtube"></i></div>
-            <span>FREE CLASSES</span>
-        </a>
+    <!-- CAREERWILL-STYLE E-BOOK & STUDY HUB BOXES -->
+    <section class="hub-section">
+        <div class="hub-grid">
+            <a href="w.html" class="hub-box">
+                <div class="hub-box-top">
+                    <div class="hub-icon-badge" style="background: var(--grad-gold);"><i class="fas fa-book-open"></i></div>
+                    <span class="hub-pill">FREE & PAID</span>
+                </div>
+                <div>
+                    <h3>E-BOOK STORE</h3>
+                    <p>DIGITAL BOOKS, FORMULAS & PRACTICE GUIDES.</p>
+                </div>
+                <div class="hub-box-footer">
+                    <span>EXPLORE STORE</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <a href="pdf.html" class="hub-box">
+                <div class="hub-box-top">
+                    <div class="hub-icon-badge" style="background: linear-gradient(135deg, #ef4444, #dc2626);"><i class="fas fa-file-pdf"></i></div>
+                    <span class="hub-pill">CLASS 9–12</span>
+                </div>
+                <div>
+                    <h3>CHAPTER NOTES</h3>
+                    <p>SUBJECT-WISE & CHAPTER-WISE PDF NOTES.</p>
+                </div>
+                <div class="hub-box-footer">
+                    <span>OPEN NOTES</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <a href="t.html" class="hub-box">
+                <div class="hub-box-top">
+                    <div class="hub-icon-badge" style="background: var(--grad-blue);"><i class="fas fa-user-tie"></i></div>
+                    <span class="hub-pill">EXPERT TEAM</span>
+                </div>
+                <div>
+                    <h3>FACULTY PANEL</h3>
+                    <p>SUBJECT EDUCATORS & MENTOR SUPPORT.</p>
+                </div>
+                <div class="hub-box-footer">
+                    <span>VIEW FACULTY</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <a href="https://www.youtube.com/@abhinaypratapmaths" target="_blank" class="hub-box">
+                <div class="hub-box-top">
+                    <div class="hub-icon-badge" style="background: var(--grad-green);"><i class="fab fa-youtube"></i></div>
+                    <span class="hub-pill">YOUTUBE</span>
+                </div>
+                <div>
+                    <h3>FREE CLASSES</h3>
+                    <p>VIDEO LECTURES, TRICKS & MARATHONS.</p>
+                </div>
+                <div class="hub-box-footer">
+                    <span>WATCH NOW</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+        </div>
     </section>
 
-    <!-- A4 COURSE CARDS FOR 900x450px BANNERS (c1.jpg - c7.jpg + mm.jpg) -->
+    <!-- LIVE COURSE SECTION (c1.jpg - c7.jpg + mm.jpg) -->
     <section class="courses-section">
         <div class="section-top">
             <div class="section-header">
-                <h2>A4 COURSE <span>CARDS</span></h2>
-                <p>TRUE 900×450PX RATIO BANNERS • SWIPE BANNER FOR 2ND SLIDE</p>
+                <h2>LIVE <span>COURSE</span></h2>
+                <p>SPECIAL BATCHES ₹2,100 • COMBO & FOUNDATION BATCHES ₹4,999</p>
             </div>
             <div class="filter-bar">
                 <button class="filter-pill active" onclick="filterCourses('all', this)">ALL BATCHES</button>
@@ -885,35 +971,35 @@
         </div>
 
         <div class="courses-grid">
-            <!-- CARD 1: MATHS SPECIAL -->
-            <div class="a4-course-card" data-category="special">
-                <div class="a4-sheet-top">
-                    <span class="a4-format-tag"><i class="fas fa-file"></i> A4 CARD • <b>900×450PX</b></span>
+            <!-- CARD 1: MATHS SPECIAL (₹2,100) -->
+            <div class="live-course-card" data-category="special">
+                <div class="course-sheet-top">
+                    <span class="course-format-tag"><i class="fas fa-video"></i> LIVE COURSE</span>
                     <span class="badge-live"><i class="fas fa-circle"></i> LIVE</span>
                 </div>
 
-                <div class="banner-900-stage">
-                    <div class="banner-900-scroller" onscroll="updateCourseDots(this)">
-                        <div class="banner-900-track">
-                            <div class="banner-900-slide"><img src="c1.jpg" alt="MATHS SPECIAL 900x450 BANNER 1"></div>
-                            <div class="banner-900-slide"><img src="mm.jpg" alt="MATHS SPECIAL 900x450 BANNER 2"></div>
+                <div class="course-banner-stage">
+                    <div class="course-banner-scroller" onscroll="updateCourseDots(this)">
+                        <div class="course-banner-track">
+                            <div class="course-banner-slide"><img src="c1.jpg" alt="MATHS SPECIAL BANNER 1"></div>
+                            <div class="course-banner-slide"><img src="mm.jpg" alt="MATHS SPECIAL BANNER 2"></div>
                         </div>
                     </div>
-                    <div class="banner-900-meta-bar">
-                        <span class="banner-900-pill">900×450 BANNER • SWIPE</span>
+                    <div class="course-banner-meta-bar">
+                        <span class="course-banner-pill">SPECIAL BATCH • SWIPE</span>
                         <div class="course-slider-dots"><span class="dot active"></span><span class="dot"></span></div>
                     </div>
                 </div>
 
-                <div class="a4-card-body">
+                <div class="course-card-body">
                     <h3 class="course-title">MATHEMATICS SPECIAL COURSE</h3>
                     <div class="course-meta">
                         <span class="course-faculty">BY ABHINAY CHAUBEY</span>
-                        <span class="course-price-pill">₹1,999</span>
+                        <span class="course-price-pill">₹2,100</span>
                     </div>
                     <div class="btn-group">
                         <button class="btn-features" onclick="toggleFeatures(this)">FEATURES <i class="fas fa-chevron-down"></i></button>
-                        <button class="btn-buy" onclick="openPayment('MATHS SPECIAL', 1999, 400)">ENROLL NOW</button>
+                        <button class="btn-buy" onclick="openPayment('MATHS SPECIAL', 2100, 400)">ENROLL NOW</button>
                     </div>
                     <div class="features-box">
                         <div class="features-box-title"><i class="fas fa-crown"></i> 5 COURSE FEATURES</div>
@@ -928,35 +1014,35 @@
                 </div>
             </div>
 
-            <!-- CARD 2: NVS CLASS 6TH -->
-            <div class="a4-course-card" data-category="nvs">
-                <div class="a4-sheet-top">
-                    <span class="a4-format-tag"><i class="fas fa-file"></i> A4 CARD • <b>900×450PX</b></span>
+            <!-- CARD 2: NVS CLASS 6TH COMBO (₹4,999) -->
+            <div class="live-course-card" data-category="nvs">
+                <div class="course-sheet-top">
+                    <span class="course-format-tag"><i class="fas fa-video"></i> LIVE COURSE • COMBO</span>
                     <span class="badge-live"><i class="fas fa-circle"></i> LIVE</span>
                 </div>
 
-                <div class="banner-900-stage">
-                    <div class="banner-900-scroller" onscroll="updateCourseDots(this)">
-                        <div class="banner-900-track">
-                            <div class="banner-900-slide"><img src="c2.jpg" alt="NVS CLASS 6TH 900x450 BANNER 1"></div>
-                            <div class="banner-900-slide"><img src="mm.jpg" alt="NVS CLASS 6TH 900x450 BANNER 2"></div>
+                <div class="course-banner-stage">
+                    <div class="course-banner-scroller" onscroll="updateCourseDots(this)">
+                        <div class="course-banner-track">
+                            <div class="course-banner-slide"><img src="c2.jpg" alt="NVS CLASS 6TH BANNER 1"></div>
+                            <div class="course-banner-slide"><img src="mm.jpg" alt="NVS CLASS 6TH BANNER 2"></div>
                         </div>
                     </div>
-                    <div class="banner-900-meta-bar">
-                        <span class="banner-900-pill">900×450 BANNER • SWIPE</span>
+                    <div class="course-banner-meta-bar">
+                        <span class="course-banner-pill">COMPLETE COMBO • SWIPE</span>
                         <div class="course-slider-dots"><span class="dot active"></span><span class="dot"></span></div>
                     </div>
                 </div>
 
-                <div class="a4-card-body">
+                <div class="course-card-body">
                     <h3 class="course-title">LAKSHY FOUNDATION (NVS 6TH)</h3>
                     <div class="course-meta">
                         <span class="course-faculty">BY ABHINAY CHAUBEY</span>
-                        <span class="course-price-pill">₹2,499</span>
+                        <span class="course-price-pill">₹4,999</span>
                     </div>
                     <div class="btn-group">
                         <button class="btn-features" onclick="toggleFeatures(this)">FEATURES <i class="fas fa-chevron-down"></i></button>
-                        <button class="btn-buy" onclick="openPayment('NVS CLASS 6TH (LAKSHY)', 2499, 500)">ENROLL NOW</button>
+                        <button class="btn-buy" onclick="openPayment('NVS CLASS 6TH (LAKSHY)', 4999, 500)">ENROLL NOW</button>
                     </div>
                     <div class="features-box">
                         <div class="features-box-title"><i class="fas fa-crown"></i> 5 COURSE FEATURES</div>
@@ -971,35 +1057,35 @@
                 </div>
             </div>
 
-            <!-- CARD 3: NVS CLASS 9TH -->
-            <div class="a4-course-card" data-category="nvs">
-                <div class="a4-sheet-top">
-                    <span class="a4-format-tag"><i class="fas fa-file"></i> A4 CARD • <b>900×450PX</b></span>
+            <!-- CARD 3: NVS CLASS 9TH COMBO (₹4,999) -->
+            <div class="live-course-card" data-category="nvs">
+                <div class="course-sheet-top">
+                    <span class="course-format-tag"><i class="fas fa-video"></i> LIVE COURSE • COMBO</span>
                     <span class="badge-live" style="background: var(--accent-indigo);"><i class="fas fa-circle"></i> NEW</span>
                 </div>
 
-                <div class="banner-900-stage">
-                    <div class="banner-900-scroller" onscroll="updateCourseDots(this)">
-                        <div class="banner-900-track">
-                            <div class="banner-900-slide"><img src="c3.jpg" alt="NVS CLASS 9TH 900x450 BANNER 1"></div>
-                            <div class="banner-900-slide"><img src="mm.jpg" alt="NVS CLASS 9TH 900x450 BANNER 2"></div>
+                <div class="course-banner-stage">
+                    <div class="course-banner-scroller" onscroll="updateCourseDots(this)">
+                        <div class="course-banner-track">
+                            <div class="course-banner-slide"><img src="c3.jpg" alt="NVS CLASS 9TH BANNER 1"></div>
+                            <div class="course-banner-slide"><img src="mm.jpg" alt="NVS CLASS 9TH BANNER 2"></div>
                         </div>
                     </div>
-                    <div class="banner-900-meta-bar">
-                        <span class="banner-900-pill">900×450 BANNER • SWIPE</span>
+                    <div class="course-banner-meta-bar">
+                        <span class="course-banner-pill">COMPLETE COMBO • SWIPE</span>
                         <div class="course-slider-dots"><span class="dot active"></span><span class="dot"></span></div>
                     </div>
                 </div>
 
-                <div class="a4-card-body">
+                <div class="course-card-body">
                     <h3 class="course-title">AARAMBH FOUNDATION (NVS 9TH)</h3>
                     <div class="course-meta">
                         <span class="course-faculty">BY ABHINAY CHAUBEY & TEAM</span>
-                        <span class="course-price-pill">₹2,999</span>
+                        <span class="course-price-pill">₹4,999</span>
                     </div>
                     <div class="btn-group">
                         <button class="btn-features" onclick="toggleFeatures(this)">FEATURES <i class="fas fa-chevron-down"></i></button>
-                        <button class="btn-buy" onclick="openPayment('NVS CLASS 9TH (AARAMBH)', 2999, 500)">ENROLL NOW</button>
+                        <button class="btn-buy" onclick="openPayment('NVS CLASS 9TH (AARAMBH)', 4999, 500)">ENROLL NOW</button>
                     </div>
                     <div class="features-box">
                         <div class="features-box-title"><i class="fas fa-crown"></i> 5 COURSE FEATURES</div>
@@ -1014,35 +1100,35 @@
                 </div>
             </div>
 
-            <!-- CARD 4: CLASS 9TH -->
-            <div class="a4-course-card" data-category="boards">
-                <div class="a4-sheet-top">
-                    <span class="a4-format-tag"><i class="fas fa-file"></i> A4 CARD • <b>900×450PX</b></span>
+            <!-- CARD 4: CLASS 9TH COMBO (₹4,999) -->
+            <div class="live-course-card" data-category="boards">
+                <div class="course-sheet-top">
+                    <span class="course-format-tag"><i class="fas fa-video"></i> LIVE COURSE • COMBO</span>
                     <span class="badge-live" style="background: var(--accent-indigo);"><i class="fas fa-circle"></i> NEW</span>
                 </div>
 
-                <div class="banner-900-stage">
-                    <div class="banner-900-scroller" onscroll="updateCourseDots(this)">
-                        <div class="banner-900-track">
-                            <div class="banner-900-slide"><img src="c4.jpg" alt="CLASS 9TH 900x450 BANNER 1"></div>
-                            <div class="banner-900-slide"><img src="mm.jpg" alt="CLASS 9TH 900x450 BANNER 2"></div>
+                <div class="course-banner-stage">
+                    <div class="course-banner-scroller" onscroll="updateCourseDots(this)">
+                        <div class="course-banner-track">
+                            <div class="course-banner-slide"><img src="c4.jpg" alt="CLASS 9TH BANNER 1"></div>
+                            <div class="course-banner-slide"><img src="mm.jpg" alt="CLASS 9TH BANNER 2"></div>
                         </div>
                     </div>
-                    <div class="banner-900-meta-bar">
-                        <span class="banner-900-pill">900×450 BANNER • SWIPE</span>
+                    <div class="course-banner-meta-bar">
+                        <span class="course-banner-pill">ALL SUBJECTS COMBO • SWIPE</span>
                         <div class="course-slider-dots"><span class="dot active"></span><span class="dot"></span></div>
                     </div>
                 </div>
 
-                <div class="a4-card-body">
+                <div class="course-card-body">
                     <h3 class="course-title">SANKALP BATCH (CLASS 9TH)</h3>
                     <div class="course-meta">
                         <span class="course-faculty">BY ABHINAY CHAUBEY</span>
-                        <span class="course-price-pill">₹1,499</span>
+                        <span class="course-price-pill">₹4,999</span>
                     </div>
                     <div class="btn-group">
                         <button class="btn-features" onclick="toggleFeatures(this)">FEATURES <i class="fas fa-chevron-down"></i></button>
-                        <button class="btn-buy" onclick="openPayment('CLASS 9TH (SANKALP)', 1499, 400)">ENROLL NOW</button>
+                        <button class="btn-buy" onclick="openPayment('CLASS 9TH (SANKALP)', 4999, 400)">ENROLL NOW</button>
                     </div>
                     <div class="features-box">
                         <div class="features-box-title"><i class="fas fa-crown"></i> 5 COURSE FEATURES</div>
@@ -1057,35 +1143,35 @@
                 </div>
             </div>
 
-            <!-- CARD 5: CLASS 10TH -->
-            <div class="a4-course-card" data-category="boards">
-                <div class="a4-sheet-top">
-                    <span class="a4-format-tag"><i class="fas fa-file"></i> A4 CARD • <b>900×450PX</b></span>
+            <!-- CARD 5: CLASS 10TH COMBO (₹4,999) -->
+            <div class="live-course-card" data-category="boards">
+                <div class="course-sheet-top">
+                    <span class="course-format-tag"><i class="fas fa-video"></i> LIVE COURSE • COMBO</span>
                     <span class="badge-live" style="background: var(--accent-gold); color: #050811;"><i class="fas fa-fire"></i> HOT</span>
                 </div>
 
-                <div class="banner-900-stage">
-                    <div class="banner-900-scroller" onscroll="updateCourseDots(this)">
-                        <div class="banner-900-track">
-                            <div class="banner-900-slide"><img src="c5.jpg" alt="CLASS 10TH 900x450 BANNER 1"></div>
-                            <div class="banner-900-slide"><img src="mm.jpg" alt="CLASS 10TH 900x450 BANNER 2"></div>
+                <div class="course-banner-stage">
+                    <div class="course-banner-scroller" onscroll="updateCourseDots(this)">
+                        <div class="course-banner-track">
+                            <div class="course-banner-slide"><img src="c5.jpg" alt="CLASS 10TH BANNER 1"></div>
+                            <div class="course-banner-slide"><img src="mm.jpg" alt="CLASS 10TH BANNER 2"></div>
                         </div>
                     </div>
-                    <div class="banner-900-meta-bar">
-                        <span class="banner-900-pill">900×450 BANNER • SWIPE</span>
+                    <div class="course-banner-meta-bar">
+                        <span class="course-banner-pill">ALL SUBJECTS COMBO • SWIPE</span>
                         <div class="course-slider-dots"><span class="dot active"></span><span class="dot"></span></div>
                     </div>
                 </div>
 
-                <div class="a4-card-body">
+                <div class="course-card-body">
                     <h3 class="course-title">SAMARTH BATCH (CLASS 10TH)</h3>
                     <div class="course-meta">
                         <span class="course-faculty">BY ABHINAY CHAUBEY</span>
-                        <span class="course-price-pill">₹1,999</span>
+                        <span class="course-price-pill">₹4,999</span>
                     </div>
                     <div class="btn-group">
                         <button class="btn-features" onclick="toggleFeatures(this)">FEATURES <i class="fas fa-chevron-down"></i></button>
-                        <button class="btn-buy" onclick="openPayment('CLASS 10TH (SAMARTH)', 1999, 500)">ENROLL NOW</button>
+                        <button class="btn-buy" onclick="openPayment('CLASS 10TH (SAMARTH)', 4999, 500)">ENROLL NOW</button>
                     </div>
                     <div class="features-box">
                         <div class="features-box-title"><i class="fas fa-crown"></i> 5 COURSE FEATURES</div>
@@ -1100,35 +1186,35 @@
                 </div>
             </div>
 
-            <!-- CARD 6: REASONING SPECIAL -->
-            <div class="a4-course-card" data-category="special">
-                <div class="a4-sheet-top">
-                    <span class="a4-format-tag"><i class="fas fa-file"></i> A4 CARD • <b>900×450PX</b></span>
+            <!-- CARD 6: REASONING SPECIAL (₹2,100) -->
+            <div class="live-course-card" data-category="special">
+                <div class="course-sheet-top">
+                    <span class="course-format-tag"><i class="fas fa-video"></i> LIVE COURSE</span>
                     <span class="badge-live" style="background: var(--accent-gold); color: #050811;"><i class="fas fa-fire"></i> HOT</span>
                 </div>
 
-                <div class="banner-900-stage">
-                    <div class="banner-900-scroller" onscroll="updateCourseDots(this)">
-                        <div class="banner-900-track">
-                            <div class="banner-900-slide"><img src="c6.jpg" alt="REASONING SPECIAL 900x450 BANNER 1"></div>
-                            <div class="banner-900-slide"><img src="mm.jpg" alt="REASONING SPECIAL 900x450 BANNER 2"></div>
+                <div class="course-banner-stage">
+                    <div class="course-banner-scroller" onscroll="updateCourseDots(this)">
+                        <div class="course-banner-track">
+                            <div class="course-banner-slide"><img src="c6.jpg" alt="REASONING SPECIAL BANNER 1"></div>
+                            <div class="course-banner-slide"><img src="mm.jpg" alt="REASONING SPECIAL BANNER 2"></div>
                         </div>
                     </div>
-                    <div class="banner-900-meta-bar">
-                        <span class="banner-900-pill">900×450 BANNER • SWIPE</span>
+                    <div class="course-banner-meta-bar">
+                        <span class="course-banner-pill">SPECIAL BATCH • SWIPE</span>
                         <div class="course-slider-dots"><span class="dot active"></span><span class="dot"></span></div>
                     </div>
                 </div>
 
-                <div class="a4-card-body">
+                <div class="course-card-body">
                     <h3 class="course-title">REASONING SPECIAL COURSE</h3>
                     <div class="course-meta">
                         <span class="course-faculty">BY ABHINAY CHAUBEY</span>
-                        <span class="course-price-pill">₹799</span>
+                        <span class="course-price-pill">₹2,100</span>
                     </div>
                     <div class="btn-group">
                         <button class="btn-features" onclick="toggleFeatures(this)">FEATURES <i class="fas fa-chevron-down"></i></button>
-                        <button class="btn-buy" onclick="openPayment('REASONING SPECIAL', 799, 300)">ENROLL NOW</button>
+                        <button class="btn-buy" onclick="openPayment('REASONING SPECIAL', 2100, 300)">ENROLL NOW</button>
                     </div>
                     <div class="features-box">
                         <div class="features-box-title"><i class="fas fa-crown"></i> 5 COURSE FEATURES</div>
@@ -1143,35 +1229,35 @@
                 </div>
             </div>
 
-            <!-- CARD 7: GS SPECIAL -->
-            <div class="a4-course-card" data-category="special">
-                <div class="a4-sheet-top">
-                    <span class="a4-format-tag"><i class="fas fa-file"></i> A4 CARD • <b>900×450PX</b></span>
+            <!-- CARD 7: GS SPECIAL (₹2,100) -->
+            <div class="live-course-card" data-category="special">
+                <div class="course-sheet-top">
+                    <span class="course-format-tag"><i class="fas fa-video"></i> LIVE COURSE</span>
                     <span class="badge-live"><i class="fas fa-circle"></i> LIVE</span>
                 </div>
 
-                <div class="banner-900-stage">
-                    <div class="banner-900-scroller" onscroll="updateCourseDots(this)">
-                        <div class="banner-900-track">
-                            <div class="banner-900-slide"><img src="c7.jpg" alt="GS SPECIAL 900x450 BANNER 1"></div>
-                            <div class="banner-900-slide"><img src="mm.jpg" alt="GS SPECIAL 900x450 BANNER 2"></div>
+                <div class="course-banner-stage">
+                    <div class="course-banner-scroller" onscroll="updateCourseDots(this)">
+                        <div class="course-banner-track">
+                            <div class="course-banner-slide"><img src="c7.jpg" alt="GS SPECIAL BANNER 1"></div>
+                            <div class="course-banner-slide"><img src="mm.jpg" alt="GS SPECIAL BANNER 2"></div>
                         </div>
                     </div>
-                    <div class="banner-900-meta-bar">
-                        <span class="banner-900-pill">900×450 BANNER • SWIPE</span>
+                    <div class="course-banner-meta-bar">
+                        <span class="course-banner-pill">SPECIAL BATCH • SWIPE</span>
                         <div class="course-slider-dots"><span class="dot active"></span><span class="dot"></span></div>
                     </div>
                 </div>
 
-                <div class="a4-card-body">
+                <div class="course-card-body">
                     <h3 class="course-title">GS SPECIAL FOUNDATION COURSE</h3>
                     <div class="course-meta">
                         <span class="course-faculty">BY BHOLU CHAUBEY</span>
-                        <span class="course-price-pill">₹999</span>
+                        <span class="course-price-pill">₹2,100</span>
                     </div>
                     <div class="btn-group">
                         <button class="btn-features" onclick="toggleFeatures(this)">FEATURES <i class="fas fa-chevron-down"></i></button>
-                        <button class="btn-buy" onclick="openPayment('GS SPECIAL COURSE', 999, 300)">ENROLL NOW</button>
+                        <button class="btn-buy" onclick="openPayment('GS SPECIAL COURSE', 2100, 300)">ENROLL NOW</button>
                     </div>
                     <div class="features-box">
                         <div class="features-box-title"><i class="fas fa-crown"></i> 5 COURSE FEATURES</div>
@@ -1242,7 +1328,7 @@
                         <small id="checkoutModeLabel">FULL COURSE FEE</small>
                         <h4 id="checkoutBatchName">BATCH</h4>
                     </div>
-                    <div class="checkout-amount">₹<span id="checkoutPrice">1999</span></div>
+                    <div class="checkout-amount">₹<span id="checkoutPrice">2100</span></div>
                 </div>
 
                 <div class="scratch-section">
@@ -1450,7 +1536,7 @@
         function filterCourses(category, btn) {
             document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
             btn.classList.add('active');
-            document.querySelectorAll('.a4-course-card').forEach(card => {
+            document.querySelectorAll('.live-course-card').forEach(card => {
                 card.style.display = (category === 'all' || card.dataset.category === category) ? 'flex' : 'none';
             });
         }
@@ -1502,7 +1588,7 @@
         }
 
         function toggleFeatures(btn) {
-            const card = btn.closest('.a4-course-card');
+            const card = btn.closest('.live-course-card');
             const box = card.querySelector('.features-box');
             const icon = btn.querySelector('i');
             const isOpen = box.style.display === 'block';
@@ -1554,7 +1640,7 @@
         let regData = { name: "", father: "", phone: "", email: "", date: "", batchLabel: "" };
 
         function openMonthlyFeePortal() {
-            openPayment('MONTHLY COACHING FEE', 1999, 500);
+            openPayment('MONTHLY COACHING FEE', 2100, 500);
             setFeeMode('monthly');
         }
 
