@@ -1,426 +1,470 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JNVST Maths E-Books | Student Tutorial</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --bg-main: #060913;
-            --bg-card: #101626;
-            --gold: #f59e0b;
-            --primary-orange: #ff5722;
-            --primary-hover: #e64a19;
-            --app-blue: #00bcd4;
-            --text-light: #ffffff;
-            --text-dim: #94a3b8;
-            --border-dark: #1e293b;
-            --red-brand: #ef4444;
-            --green-wa: #10b981;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; text-transform: uppercase; }
-        
-        /* Bottom padding reduced because bottom nav is removed */
-        body { background-color: var(--bg-main); color: var(--text-light); overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 30px;}
+<title>LAKSHYA TUTORIAL - OMR SHEET</title>
 
-        h1, h2, h3, h4, h5, h6 { font-family: 'Oswald', sans-serif; letter-spacing: 1px; }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes spinBorder { 100% { transform: rotate(360deg); } }
+body {
+    margin: 0;
+    padding: 20px;
+    background: #e8edf4;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111;
+}
 
-        /* ========================================== */
-        /* --- HEADER --- */
-        /* ========================================== */
-        .portal-header {
-            background: var(--bg-card); border-bottom: 2px solid var(--primary-orange);
-            padding: 12px 5%; display: flex; align-items: center; justify-content: space-between;
-            position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 15px rgba(0,0,0,0.8);
-        }
-        
-        .brand-container { display: flex; flex-direction: column; line-height: 1.1; }
-        .brand-name { font-size: 1.3rem; font-weight: 800; color: var(--pure-white); }
-        .brand-subtitle { font-size: 0.65rem; color: var(--app-blue); font-weight: 800; margin-top: 2px; letter-spacing: 1.5px;}
+.toolbar {
+    text-align: center;
+    margin-bottom: 20px;
+}
 
-        .nav-right-logo {
-            position: relative; width: 45px; height: 45px; display: flex; justify-content: center; align-items: center;
-        }
-        .nav-right-logo::before {
-            content: ''; position: absolute; inset: -4px; border-radius: 50%;
-            border-top: 3px solid var(--app-blue); border-right: 3px solid transparent;
-            border-bottom: 3px solid var(--primary-orange); border-left: 3px solid transparent;
-            animation: spinBorder 3s linear infinite;
-        }
-        .top-nav-logo-box {
-            width: 100%; height: 100%; border-radius: 50%; border: 2px solid #ffffff;
-            background: url('logo.png') center/contain no-repeat; background-color: #fff; z-index: 2;
-        }
+button {
+    background: #102f57;
+    color: white;
+    border: 0;
+    padding: 14px 35px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-        /* ========================================== */
-        /* --- SUBJECT STRIP (E-BOOK CATEGORIES) --- */
-        /* ========================================== */
-        .category-sticky-container {
-            background: #ffffff; border-bottom: 2px solid var(--primary-orange);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3); width: 100%;
-            position: sticky; top: 65px; z-index: 50;
-        }
-        .category-scroll-wrapper { 
-            width: 100%; overflow-x: auto; padding: 0 5%; scrollbar-width: none;
-        }
-        .category-scroll-wrapper::-webkit-scrollbar { display: none; }
-        
-        .category-tabs { display: flex; width: max-content; }
-        
-        .cat-tab { 
-            padding: 12px 16px; color: #333333; font-size: 0.85rem; font-weight: 800; 
-            cursor: pointer; transition: 0.3s; white-space: nowrap; border-bottom: 3px solid transparent; 
-        }
-        .cat-tab.active { color: var(--primary-orange) !important; border-bottom: 3px solid var(--primary-orange) !important; }
-        .cat-tab:hover { color: var(--primary-orange); }
+button:hover {
+    background: #d39a28;
+}
 
-        /* ========================================== */
-        /* --- MAIN E-BOOK CONTAINER --- */
-        /* ========================================== */
-        .ebook-container { max-width: 1200px; margin: 25px auto; padding: 0 5%; flex: 1; width: 100%;}
-        
-        .section-header { text-align: left; margin-bottom: 25px; padding-left: 15px; border-left: 6px solid var(--primary-orange); }
-        .section-header h2 { font-size: 1.8rem; font-weight: 800; color: var(--pure-white); line-height: 1.2;}
-        .section-header h2 span { color: var(--app-blue); }
-        .section-header p { color: var(--text-dim); font-size: 0.85rem; margin-top: 5px; font-weight: 500; text-transform: none;}
+/* A4 SHEET */
 
-        /* ========================================== */
-        /* --- E-BOOK GRID & A4 CARDS --- */
-        /* ========================================== */
-        .ebook-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
-            gap: 30px; 
-            padding-bottom: 20px;
-        }
+.sheet {
+    width: 210mm;
+    height: 297mm;
+    margin: auto;
+    padding: 8mm;
+    background: white;
+    border: 2px solid #102f57;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
 
-        .ebook-card {
-            background: linear-gradient(145deg, #101626, #060913);
-            border: 1px solid var(--border-dark); border-radius: 16px;
-            padding: 20px 15px; text-align: center; position: relative;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); transition: 0.4s;
-            display: flex; flex-direction: column; align-items: center;
-        }
-        .ebook-card:hover { 
-            transform: translateY(-8px); border-color: var(--primary-orange); 
-            box-shadow: 0 12px 30px rgba(255, 87, 34, 0.25); 
-            background: linear-gradient(145deg, #151c2f, #0a0e17);
-        }
+/* WATERMARK */
 
-        /* 🔥 STRICT A4 SIZE COVER WRAPPER (1 : 1.414 Aspect Ratio) 🔥 */
-        .ebook-cover-wrapper {
-            width: 100%; max-width: 180px; 
-            aspect-ratio: 1 / 1.414; 
-            margin: 0 auto 20px; position: relative; z-index: 2;
-            background: #fff; border-radius: 4px; border: 1px solid #334155;
-            box-shadow: -5px 10px 20px rgba(0,0,0,0.6), inset 3px 0 5px rgba(0,0,0,0.1);
-            overflow: hidden; display: flex; align-items: center; justify-content: center;
-        }
-        /* Page edge effect for 3D look */
-        .ebook-cover-wrapper::before {
-            content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 8px;
-            background: linear-gradient(to right, rgba(255,255,255,0.4), rgba(0,0,0,0.2)); z-index: 5;
-        }
-        
-        .ebook-img {
-            width: 100%; height: 100%; object-fit: fill; 
-            background-color: #000;
-        }
+.sheet::before {
+    content: "LAKSHYA TUTORIAL";
+    position: absolute;
+    top: 53%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 43px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    white-space: nowrap;
+    color: rgba(16,47,87,0.055);
+    z-index: -1;
+    pointer-events: none;
+}
 
-        /* 🌟 Tag (Free / Premium) */
-        .book-tag {
-            position: absolute; top: 12px; right: -25px; 
-            font-size: 0.65rem; font-weight: 900; padding: 4px 25px; 
-            transform: rotate(45deg); letter-spacing: 1px; z-index: 10; box-shadow: 0 3px 10px rgba(0,0,0,0.4);
-        }
-        .tag-free { background: var(--green-wa); color: #fff; }
-        .tag-premium { background: var(--primary-orange); color: #fff; }
+/* HEADER */
 
-        /* 📋 Text Details */
-        .ebook-title { font-size: 1.1rem; color: #fff; font-weight: 800; margin-bottom: 8px; line-height: 1.3;}
-        .ebook-category { color: var(--gold); font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; margin-bottom: 12px;}
-        .ebook-desc { color: var(--text-dim); font-size: 0.8rem; text-transform: none; line-height: 1.5; margin-bottom: 20px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;}
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    padding: 7px 0 12px;
+    border-bottom: 4px solid #102f57;
+    position: relative;
+}
 
-        .action-btn {
-            width: 100%; background: rgba(255, 87, 34, 0.1); color: var(--primary-orange);
-            border: 1px solid var(--primary-orange); padding: 12px; border-radius: 8px;
-            font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: 0.3s;
-            display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: auto;
-        }
-        .action-btn:hover { background: var(--primary-orange); color: #fff; box-shadow: 0 5px 15px rgba(255, 87, 34, 0.4);}
+.logo {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+}
 
-        /* ========================================== */
-        /* --- PDF VIEWER & PROGRESS --- */
-        /* ========================================== */
-        .progress-overlay {
-            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(10px);
-            z-index: 9999; display: none; flex-direction: column; align-items: center; justify-content: center;
-        }
-        .progress-overlay.active { display: flex; }
-        .buffering-spinner {
-            width: 70px; height: 70px; border: 5px solid rgba(255, 87, 34, 0.2);
-            border-top: 5px solid var(--primary-orange); border-radius: 50%; animation: spinBorder 1s linear infinite; margin-bottom: 20px;
-        }
-        .progress-percent { font-size: 4rem; color: var(--gold); font-weight: 900; letter-spacing: 2px; }
-        .progress-msg { color: #fff; font-size: 1rem; font-weight: 700; letter-spacing: 2px; margin-top: 5px; text-align: center; }
+.brand {
+    text-align: center;
+    flex: 1;
+}
 
-        .pdf-viewer-wrapper { position: fixed; inset: 0; background: #000; z-index: 20000; display: none; flex-direction: column; }
-        .pdf-viewer-wrapper.active { display: flex; }
-        .pdf-header-bar { background: var(--bg-card); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary-orange); }
-        .pdf-header-bar h3 { color: var(--gold); font-size: 1rem; margin: 0; }
-        .close-pdf-btn { background: var(--red-brand); color: #fff; border: none; padding: 8px 15px; border-radius: 6px; font-weight: 800; cursor: pointer; transition: 0.3s; }
-        .close-pdf-btn:hover { background: #b91c1c; }
-        .pdf-iframe-container { flex: 1; width: 100%; height: 100%; background: #222; }
-        iframe { width: 100%; height: 100%; border: none; }
+.brand h1 {
+    color: #102f57;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin: 0;
+}
 
-    </style>
+.brand .tagline {
+    color: #b17b17;
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    margin: 8px 0;
+}
+
+.brand .subtitle {
+    display: inline-block;
+    background: #102f57;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px 18px;
+    border-radius: 3px;
+    letter-spacing: 2px;
+}
+
+/* EXAM TITLE */
+
+.exam-title {
+    text-align: center;
+    margin: 12px 0;
+    padding: 8px;
+    background: #102f57;
+    color: white;
+    border-bottom: 3px solid #d39a28;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* DETAILS */
+
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+    margin: 15px 0;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.field {
+    display: flex;
+    align-items: end;
+    gap: 5px;
+}
+
+.line {
+    flex: 1;
+    height: 17px;
+    border-bottom: 1px solid #111;
+}
+
+/* INSTRUCTIONS */
+
+.instructions {
+    border: 1px solid #102f57;
+    padding: 7px 9px;
+    font-size: 9px;
+    line-height: 1.65;
+    margin-bottom: 12px;
+    background: rgba(241,246,252,0.85);
+}
+
+.instructions b {
+    color: #102f57;
+    font-size: 10px;
+}
+
+/* OMR GRID */
+
+.omr {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.column {
+    border: 1px solid #52657b;
+    padding: 4px;
+    background: rgba(255,255,255,0.8);
+}
+
+.column h3 {
+    text-align: center;
+    background: #102f57;
+    color: white;
+    padding: 6px 0;
+    margin: 0 0 5px;
+    font-size: 9px;
+    border-bottom: 2px solid #d39a28;
+}
+
+.question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 21.5px;
+    border-bottom: 1px dotted #c8cdd4;
+    font-size: 9px;
+}
+
+.qno {
+    font-weight: bold;
+    width: 21px;
+}
+
+.options {
+    display: flex;
+    gap: 4px;
+}
+
+.bubble {
+    width: 13px;
+    height: 13px;
+    border: 1.2px solid #111;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    font-size: 6px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    gap: 25px;
+    font-size: 10px;
+}
+
+.signature {
+    width: 45%;
+    text-align: center;
+    border-top: 1px solid #111;
+    padding-top: 5px;
+}
+
+.bottom {
+    margin-top: 12px;
+    text-align: center;
+    padding: 8px;
+    background: #102f57;
+    color: #fff;
+    border-top: 3px solid #d39a28;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* PRINT */
+
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body {
+        padding: 0;
+        margin: 0;
+        background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .toolbar {
+        display: none;
+    }
+
+    .sheet {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        border: 2px solid #102f57;
+        overflow: hidden;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <!-- ================= HEADER ================= -->
-    <header class="portal-header">
-        <div class="brand-container">
-            <div class="brand-name">LAKSHAY TUTORIAL</div>
-            <div class="brand-subtitle">E-BOOK LIBRARY</div>
-        </div>
-        <div class="nav-right-logo">
-            <div class="top-nav-logo-box"></div>
-        </div>
-    </header>
+<div class="toolbar">
+    <button onclick="window.print()">
+        PRINT OMR ANSWER SHEET
+    </button>
+</div>
 
-    <!-- ================= SUBJECT STRIP (E-BOOK TABS) ================= -->
-    <div class="category-sticky-container">
-        <div class="category-scroll-wrapper">
-            <div class="category-tabs" id="bookTabs">
-                <!-- MATHS PYQ ab pehla aur default tab hai -->
-                <div class="cat-tab active" onclick="filterBooks('MATHS PYQ', this)">MATHS PYQ</div>
-                <div class="cat-tab" onclick="filterBooks('JNVST CLASS 6', this)">JNVST CLASS 6</div>
-                <div class="cat-tab" onclick="filterBooks('JNVST CLASS 9', this)">JNVST CLASS 9</div>
-                <div class="cat-tab" onclick="filterBooks('SHORT TRICKS', this)">SHORT TRICKS</div>
-                <div class="cat-tab" onclick="filterBooks('PRACTICE SETS', this)">PRACTICE SETS</div>
+<div class="sheet">
+
+    <!-- INSTITUTE BRANDING -->
+
+    <div class="header">
+
+        <img src="ao.png"
+             class="logo"
+             alt="Lakshya Tutorial Logo">
+
+        <div class="brand">
+
+            <h1>LAKSHYA TUTORIAL</h1>
+
+            <div class="tagline">
+                ONE STOP SOLUTION OF NVS AND
+                SAINIK SCHOOL ENTRANCE EXAM
             </div>
+
+            <div class="subtitle">
+                OMR ANSWER SHEET
+            </div>
+
         </div>
+
     </div>
 
-    <!-- ================= MAIN CONTENT (DYNAMIC GRID) ================= -->
-    <div class="ebook-container">
-        <div class="section-header">
-            <h2 id="dynamicTitle">MATHS <span>PYQ</span></h2>
-            <p>Digital PDFs and Practice Sets formulated by Abhinay Chaubey.</p>
-        </div>
-        
-        <div class="ebook-grid" id="ebookGrid">
-            <!-- Books will be injected here via JavaScript -->
-        </div>
+    <!-- EXAM HEADING -->
+
+    <div class="exam-title">
+        OBJECTIVE TYPE EXAMINATION
     </div>
 
-    <!-- ================= PDF VIEWER & PROGRESS ================= -->
-    <div class="progress-overlay" id="progressOverlay">
-        <div class="buffering-spinner"></div>
-        <div class="progress-percent" id="progressCounter">1%</div>
-        <div class="progress-msg">LOADING E-BOOK...</div>
+    <!-- STUDENT DETAILS -->
+
+    <div class="details">
+
+        <div class="field">
+            Student Name:
+            <span class="line"></span>
+        </div>
+
+        <div class="field">
+            Roll Number:
+            <span class="line"></span>
+        </div>
+
+        <div class="field">
+            Class / Batch:
+            <span class="line"></span>
+        </div>
+
+        <div class="field">
+            Subject:
+            <span class="line"></span>
+        </div>
+
+        <div class="field">
+            Exam Date:
+            <span class="line"></span>
+        </div>
+
+        <div class="field">
+            Time:
+            <span class="line"></span>
+        </div>
+
     </div>
 
-    <div class="pdf-viewer-wrapper" id="pdfViewerWrapper">
-        <div class="pdf-header-bar">
-            <h3 id="pdfViewerTitle">BOOK TITLE</h3>
-            <button class="close-pdf-btn" onclick="closePdfViewer()"><i class="fas fa-times"></i> CLOSE E-BOOK</button>
-        </div>
-        <div class="pdf-iframe-container">
-            <iframe id="pdfIframe" src=""></iframe>
-        </div>
+    <!-- INSTRUCTIONS -->
+
+    <div class="instructions">
+
+        <b>IMPORTANT INSTRUCTIONS:</b><br>
+
+        1. Use blue or black ball-point pen only.<br>
+
+        2. Fill only one circle for each question.<br>
+
+        3. Do not tick, cross or overwrite the bubbles.<br>
+
+        4. Do not fold or damage the answer sheet.<br>
+
+        5. Write your Roll Number correctly.
+
     </div>
 
-    <script>
-        // ================= JAVASCRIPT E-BOOK DATA =================
-        const ebooks = [
-            // Category 1: MATHS PYQ (Default)
-            {
-                category: 'MATHS PYQ',
-                title: 'JNVST VI MATHS PYQ (2018-2025)',
-                subject: 'SOLVED PAPERS',
-                img: 'lak.png',
-                desc: 'Detailed step-by-step solutions of previous 8 years Navodaya mathematics section.',
-                tag: 'FREE',
-                link: '#'
-            },
-            {
-                category: 'MATHS PYQ',
-                title: 'JNVST IX MATHS PYQ (2018-2025)',
-                subject: 'SOLVED PAPERS',
-                img: 'logo.png',
-                desc: 'Complete solved mathematical papers for Class 9 JNVST entrance exams.',
-                tag: 'PREMIUM',
-                link: '#'
-            },
-            
-            // Category 2: JNVST CLASS 6
-            {
-                category: 'JNVST CLASS 6',
-                title: 'JNVST CLASS 6 MATHS GUIDE',
-                subject: 'COMPLETE ARITHMETIC',
-                img: 'logo.png',
-                desc: 'Full chapter-wise mathematics guide for Class 6 Navodaya Vidyalaya Entrance.',
-                tag: 'FREE',
-                link: '#'
-            },
-            
-            // Category 3: JNVST CLASS 9
-            {
-                category: 'JNVST CLASS 9',
-                title: 'JNVST CLASS 9 ADVANCE MATHS',
-                subject: 'ADVANCE CONCEPTS',
-                img: 'logo.png',
-                desc: 'Algebra, Geometry, and advanced concepts strictly according to Navodaya Class 9 syllabus.',
-                tag: 'FREE',
-                link: '#'
-            },
-            {
-                category: 'JNVST CLASS 9',
-                title: 'CHAPTER-WISE FORMULA BOOK',
-                subject: 'QUICK REVISION',
-                img: 'logo.png',
-                desc: 'A pocket-sized formula book for fast revision before the entrance exam.',
-                tag: 'PREMIUM',
-                link: '#'
-            },
+    <!-- 100 QUESTIONS -->
 
-            // Category 4: SHORT TRICKS
-            {
-                category: 'SHORT TRICKS',
-                title: '100+ MAGICAL MATH TRICKS',
-                subject: 'VEDIC MATHEMATICS',
-                img: 'logo.png',
-                desc: 'Abhinay Sir’s secret shortcut tricks to solve lengthy math problems in under 10 seconds.',
-                tag: 'FREE',
-                link: '#'
-            },
-            {
-                category: 'SHORT TRICKS',
-                title: 'DIGITAL SUM & CALCULATION',
-                subject: 'SPEED BOOSTER',
-                img: 'logo.png',
-                desc: 'Learn how to use Digital Sum method to find answers directly from options.',
-                tag: 'PREMIUM',
-                link: '#'
-            },
+    <div class="omr" id="omr"></div>
 
-            // Category 5: PRACTICE SETS
-            {
-                category: 'PRACTICE SETS',
-                title: '500+ MATHS PRACTICE SET',
-                subject: 'PRACTICE QUESTIONS',
-                img: 'logo.png',
-                desc: 'Collection of most important expected math questions for upcoming JNVST Class 6 exam.',
-                tag: 'PREMIUM',
-                link: '#'
-            }
-        ];
+    <!-- SIGNATURE -->
 
-        function renderBooks(filteredList) {
-            const grid = document.getElementById('ebookGrid');
-            grid.innerHTML = "";
+    <div class="footer">
 
-            if(filteredList.length === 0) {
-                grid.innerHTML = `<p style="color:var(--text-dim); text-align:center; width:100%; font-size:1.1rem; padding: 20px;">No E-Books available in this category yet.</p>`;
-                return;
-            }
+        <div class="signature">
+            STUDENT SIGNATURE
+        </div>
 
-            filteredList.forEach((book, index) => {
-                const delay = index * 0.05;
-                const tagClass = book.tag === 'FREE' ? 'tag-free' : 'tag-premium';
-                const icon = book.tag === 'FREE' ? 'fa-book-open' : 'fa-lock';
-                const btnText = book.tag === 'FREE' ? 'READ NOW' : 'UNLOCK BOOK';
+        <div class="signature">
+            INVIGILATOR SIGNATURE
+        </div>
 
-                grid.innerHTML += `
-                <div class="ebook-card" style="animation: fadeIn 0.5s ease forwards ${delay}s; opacity:0;">
-                    <div class="book-tag ${tagClass}">${book.tag}</div>
-                    
-                    <!-- A4 Size Cover Container -->
-                    <div class="ebook-cover-wrapper">
-                        <img src="${book.img}" alt="${book.title}" class="ebook-img" onerror="this.src='me.png'">
-                    </div>
-                    
-                    <div class="ebook-title">${book.title}</div>
-                    <div class="ebook-category"><i class="fas fa-square-root-alt"></i> ${book.subject}</div>
-                    <div class="ebook-desc">${book.desc}</div>
-                    
-                    <button class="action-btn" onclick="openBook('${book.link}', '${book.title}')">
-                        <i class="fas ${icon}"></i> ${btnText}
-                    </button>
-                </div>`;
-            });
-        }
+    </div>
 
-        function filterBooks(category, element) {
-            // Update Active Tab
-            const tabs = document.getElementById('bookTabs').children;
-            for(let i = 0; i < tabs.length; i++) {
-                tabs[i].classList.remove('active');
-            }
-            element.classList.add('active');
+    <!-- FOOTER BRANDING -->
 
-            // Update Title Based on Category
-            document.getElementById('dynamicTitle').innerHTML = `<span>${category}</span>`;
+    <div class="bottom">
+        LAKSHYA TUTORIAL
+        | ONE STOP SOLUTION OF NVS AND SAINIK SCHOOL ENTRANCE EXAM
+    </div>
 
-            // Filter Data
-            const filtered = ebooks.filter(b => b.category === category);
-            renderBooks(filtered);
-        }
+</div>
 
-        // Initialize directly with "MATHS PYQ" on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            const tabs = document.getElementById('bookTabs').children;
-            filterBooks('MATHS PYQ', tabs[0]);
+<script>
+
+const omr = document.getElementById("omr");
+
+for (let col = 0; col < 4; col++) {
+
+    const column = document.createElement("div");
+    column.className = "column";
+
+    const heading = document.createElement("h3");
+
+    heading.innerText =
+        `QUESTIONS ${col * 25 + 1} - ${(col + 1) * 25}`;
+
+    column.appendChild(heading);
+
+    for (let row = 1; row <= 25; row++) {
+
+        const number = col * 25 + row;
+
+        const question = document.createElement("div");
+        question.className = "question";
+
+        const qno = document.createElement("span");
+        qno.className = "qno";
+        qno.innerText = number + ".";
+
+        const options = document.createElement("div");
+        options.className = "options";
+
+        ["A", "B", "C", "D"].forEach(letter => {
+
+            const bubble = document.createElement("div");
+
+            bubble.className = "bubble";
+            bubble.innerText = letter;
+
+            options.appendChild(bubble);
+
         });
 
-        // PDF Opening Logic
-        function openBook(link, title) {
-            if(!link || link.trim() === "" || link.trim() === "#") {
-                alert(`The E-Book "${title}" is currently being updated. Please check back later!`);
-                return;
-            }
+        question.appendChild(qno);
+        question.appendChild(options);
 
-            const overlay = document.getElementById('progressOverlay');
-            const counter = document.getElementById('progressCounter');
-            overlay.classList.add('active');
-            
-            let currentPercent = 1;
-            let interval = setInterval(() => {
-                counter.innerText = currentPercent + "%";
-                currentPercent += 3; 
-                
-                if(currentPercent > 100) {
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        overlay.classList.remove('active');
-                        let embedLink = link;
-                        if (link.includes("drive.google.com") && link.includes("/view")) {
-                            embedLink = link.replace(/\/view.*$/, "/preview");
-                        }
-                        
-                        document.getElementById('pdfViewerTitle').innerText = title;
-                        document.getElementById('pdfIframe').src = embedLink;
-                        document.getElementById('pdfViewerWrapper').classList.add('active');
-                        document.body.style.overflow = 'hidden'; 
-                    }, 200);
-                }
-            }, 25);
-        }
+        column.appendChild(question);
 
-        function closePdfViewer() {
-            document.getElementById('pdfViewerWrapper').classList.remove('active');
-            document.getElementById('pdfIframe').src = "";
-            document.body.style.overflow = 'auto'; 
-        }
-    </script>
+    }
+
+    omr.appendChild(column);
+
+}
+
+</script>
+
 </body>
 </html>

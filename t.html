@@ -3,305 +3,525 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Expert Faculties | Student Tutorial</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>LAKSHAY TUTORIAL | EXPERT FACULTY TEAM</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         :root {
-            --bg-main: #060913;
-            --bg-card: #101626;
-            --gold: #f59e0b;
-            --primary-orange: #ff5722;
-            --app-blue: #00bcd4;
-            --text-light: #ffffff;
-            --text-dim: #94a3b8;
-            --border-dark: #1e293b;
+            --bg-main: #050811;
+            --bg-surface: #0d1324;
+            --bg-surface-2: #141c33;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --accent-gold: #f59e0b;
+            --accent-gold-light: #fbbf24;
+            --accent-blue: #3b82f6;
+            --accent-indigo: #6366f1;
+            --accent-green: #10b981;
+            --danger: #ef4444;
+            --grad-gold: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            --grad-blue: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            --shadow-card: 0 20px 44px rgba(0, 0, 0, 0.62);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; text-transform: uppercase; }
-        
-        body { background-color: var(--bg-main); color: var(--text-light); overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 20px;}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-transform: uppercase;
+        }
 
-        h1, h2, h3, h4, h5, h6 { font-family: 'Oswald', sans-serif; letter-spacing: 1px; }
+        body {
+            background: radial-gradient(circle at 85% 0%, #172042 0%, #050811 50%, #03050a 100%);
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-bottom: 30px;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes spinBorder { 100% { transform: rotate(360deg); } }
+        h1, h2, h3, h4, .brand-name {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.7px;
+        }
 
-        /* ========================================== */
-        /* --- HEADER --- */
-        /* ========================================== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes spinBorder {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ================= TOP NAVIGATION ================= */
         .portal-header {
-            background: var(--bg-card); border-bottom: 2px solid var(--primary-orange);
-            padding: 12px 5%; display: flex; align-items: center; justify-content: space-between;
-            position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(5, 8, 17, 0.92);
+            backdrop-filter: blur(18px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            border-bottom: 1px solid var(--border-subtle);
+            z-index: 2500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
         }
-        
-        .brand-container { display: flex; flex-direction: column; line-height: 1.1; }
-        .brand-name { font-size: 1.3rem; font-weight: 800; color: var(--pure-white); }
-        .brand-subtitle { font-size: 0.65rem; color: var(--text-dim); font-weight: 700; margin-top: 2px; letter-spacing: 1px;}
 
+        .header-left { display: flex; align-items: center; gap: 12px; }
+        .brand-container { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-name { font-size: 1.32rem; font-weight: 700; color: #fff; }
+        .brand-name span { color: var(--accent-gold-light); }
+        .brand-subtitle { font-size: 0.62rem; color: var(--text-secondary); font-weight: 700; margin-top: 2px; letter-spacing: 1.4px; }
+
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .home-pill-btn {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--accent-gold-light);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            padding: 8px 13px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.25s;
+        }
+        .home-pill-btn:hover { background: var(--grad-gold); color: #fff; border-color: transparent; }
+
+        /* HOME LOGO (s.png) */
         .nav-right-logo {
-            position: relative; width: 45px; height: 45px; display: flex; justify-content: center; align-items: center;
+            position: relative;
+            width: 46px;
+            height: 46px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
         .nav-right-logo::before {
-            content: ''; position: absolute; inset: -4px; border-radius: 50%;
-            border-top: 3px solid var(--app-blue); border-right: 3px solid transparent;
-            border-bottom: 3px solid var(--primary-orange); border-left: 3px solid transparent;
-            animation: spinBorder 3s linear infinite;
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border-top: 2.5px solid var(--accent-gold-light);
+            border-right: 2.5px solid transparent;
+            border-bottom: 2.5px solid var(--accent-blue);
+            border-left: 2.5px solid transparent;
+            animation: spinBorder 3.5s linear infinite;
         }
         .top-nav-logo-box {
-            width: 100%; height: 100%; border-radius: 50%; border: 2px solid #ffffff;
-            background: url('logo.png') center/contain no-repeat; background-color: #fff; z-index: 2;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            background: url('s.png') center/contain no-repeat #fff;
+            z-index: 2;
         }
 
-        /* ========================================== */
-        /* --- SUBJECT STRIP --- */
-        /* ========================================== */
+        /* ================= SUBJECT STRIP ================= */
         .category-sticky-container {
-            background: #ffffff; border-bottom: 2px solid var(--primary-orange);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3); width: 100%;
-            position: sticky; top: 65px; z-index: 50;
+            position: sticky;
+            top: 76px;
+            max-width: 1220px;
+            width: 90%;
+            margin: 16px auto 0;
+            z-index: 1200;
         }
-        .category-scroll-wrapper { 
-            width: 100%; overflow-x: auto; padding: 0 5%; scrollbar-width: none;
+        .category-scroll-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            background: rgba(13, 19, 36, 0.94);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-bottom: 2px solid var(--accent-gold);
+            border-radius: 16px;
+            scrollbar-width: none;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
         }
         .category-scroll-wrapper::-webkit-scrollbar { display: none; }
-        
-        .category-tabs { display: flex; width: max-content; }
-        
-        .cat-tab { 
-            padding: 10px 16px; color: #333333; font-size: 0.85rem; font-weight: 800; 
-            cursor: pointer; transition: 0.3s; white-space: nowrap; border-bottom: 3px solid transparent; 
+
+        .category-tabs { display: flex; width: max-content; padding: 6px 10px; gap: 6px; }
+        .cat-tab {
+            padding: 9px 15px;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s;
+            white-space: nowrap;
+            border-radius: 10px;
         }
-        .cat-tab.active { color: var(--primary-orange) !important; border-bottom: 3px solid var(--primary-orange) !important; }
-        .cat-tab:hover { color: var(--primary-orange); }
+        .cat-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+        .cat-tab.active {
+            background: var(--grad-gold);
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.32);
+        }
 
-        /* ========================================== */
-        /* --- FACULTIES SECTION MAIN --- */
-        /* ========================================== */
-        .faculties-container { max-width: 1200px; margin: 25px auto; padding: 0 5%; flex: 1; width: 100%;}
+        /* ================= FACULTIES SECTION ================= */
+        .faculties-container { max-width: 1220px; margin: 22px auto 0; padding: 0 5%; flex: 1; width: 100%; }
 
-        /* ========================================== */
-        /* --- FACULTY GRID & CARD DESIGN --- */
-        /* ========================================== */
-        .faculty-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); 
-            gap: 30px; 
+        .section-header {
+            padding-left: 14px;
+            border-left: 5px solid var(--accent-gold);
+            margin-bottom: 24px;
+        }
+        .section-header h2 { font-size: 1.8rem; font-weight: 700; color: #fff; line-height: 1.1; }
+        .section-header h2 span { color: var(--accent-gold-light); }
+        .section-header p { font-size: 0.74rem; color: var(--text-secondary); margin-top: 4px; font-weight: 600; }
+
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+            gap: 26px;
             padding-bottom: 20px;
         }
 
+        /* ================= PREMIUM FACULTY CARD ================= */
         .faculty-card {
-            background: linear-gradient(145deg, #101626, #060913);
-            border: 1px solid var(--border-dark); border-radius: 16px;
-            padding: 30px 20px; text-align: center; position: relative;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); transition: 0.4s;
-            display: flex; flex-direction: column; align-items: center;
+            background: linear-gradient(165deg, #172242 0%, #0d1324 45%, #070b17 100%);
+            border: 1px solid rgba(251, 191, 36, 0.24);
+            border-radius: 24px;
+            padding: 0 20px 22px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
         }
-        .faculty-card:hover { 
-            border-color: var(--primary-orange); 
-            box-shadow: 0 10px 30px rgba(255, 87, 34, 0.2); 
-            background: linear-gradient(145deg, #151c2f, #0a0e17);
+        .faculty-card::before {
+            content: '';
+            width: 100%;
+            height: 76px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(59, 130, 246, 0.18));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            flex-shrink: 0;
+        }
+        .faculty-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(251, 191, 36, 0.6);
+            box-shadow: 0 24px 52px rgba(245, 158, 11, 0.15);
         }
 
-        /* 👑 Premium Glowing Image Wrapper */
+        .faculty-top-pill {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(5, 8, 17, 0.78);
+            color: var(--accent-gold-light);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.6rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            backdrop-filter: blur(4px);
+        }
+
         .faculty-img-wrapper {
-            width: 130px; height: 130px; border-radius: 50%; position: relative;
-            margin-bottom: 25px; z-index: 2; padding: 5px;
-            background: linear-gradient(135deg, var(--primary-orange), var(--app-blue));
-            box-shadow: 0 0 20px rgba(255, 87, 34, 0.2);
+            width: 118px;
+            height: 118px;
+            border-radius: 50%;
+            position: relative;
+            margin-top: -58px;
+            margin-bottom: 18px;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--accent-gold-light), var(--accent-blue));
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+            flex-shrink: 0;
         }
         .faculty-img {
-            width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
-            background-color: #fff; border: 4px solid #101626;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #fff;
+            border: 3px solid var(--bg-surface);
         }
 
-        /* 🌟 Experience Badge */
         .exp-badge {
-            position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
-            background: #fff; color: #000; font-size: 0.7rem; font-weight: 800;
-            padding: 4px 12px; border-radius: 20px; border: 2px solid var(--primary-orange);
-            white-space: nowrap; box-shadow: 0 5px 10px rgba(0,0,0,0.4); z-index: 5;
+            position: absolute;
+            bottom: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--grad-gold);
+            color: #fff;
+            font-size: 0.62rem;
+            font-weight: 800;
+            padding: 3px 12px;
+            border-radius: 999px;
+            border: 2px solid var(--bg-surface);
+            white-space: nowrap;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+            z-index: 5;
         }
 
-        /* 📋 Text Details */
-        .faculty-name { font-size: 1.4rem; color: #fff; font-weight: 800; margin-bottom: 5px; }
-        .faculty-subject { color: var(--app-blue); font-size: 0.8rem; font-weight: 800; letter-spacing: 1.2px; margin-bottom: 12px;}
-        .faculty-desc { color: var(--text-dim); font-size: 0.8rem; text-transform: none; line-height: 1.5; margin-bottom: 20px; }
+        .faculty-name { font-size: 1.42rem; color: #fff; font-weight: 700; margin-bottom: 4px; }
+        .faculty-subject {
+            display: inline-block;
+            color: var(--accent-gold-light);
+            background: rgba(245, 158, 11, 0.11);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .faculty-desc {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1.52;
+            margin-bottom: 14px;
+        }
 
-        /* ========================================== */
-        /* --- LIST STYLE CONTACT (NUMBER-WISE) --- */
-        /* ========================================== */
+        .faculty-tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+        .faculty-mini-tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            font-size: 0.62rem;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 8px;
+        }
+
+        /* ================= CONTACT LIST ================= */
         .faculty-contact-box {
-            width: 100%; text-align: left; margin-top: auto; 
-            border-top: 1px dashed var(--border-dark); padding-top: 20px;
+            width: 100%;
+            text-align: left;
+            margin-top: auto;
+            border-top: 1px dashed var(--border-subtle);
+            padding-top: 14px;
         }
-        
+
         .contact-heading {
-            font-size: 0.95rem; color: var(--gold); margin-bottom: 15px; 
-            font-weight: 800; text-align: center; letter-spacing: 1.5px;
+            font-size: 0.8rem;
+            color: var(--accent-gold-light);
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 1.4px;
         }
 
         .f-contact-item {
-            display: flex; align-items: center; gap: 12px; padding: 12px 15px; margin-bottom: 10px;
-            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); 
-            border-radius: 10px; text-decoration: none; color: #e2e8f0; font-size: 0.8rem; 
-            font-weight: 600; text-transform: none; transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 12px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            text-decoration: none;
+            color: #e2e8f0;
+            font-size: 0.72rem;
+            font-weight: 700;
+            transition: 0.22s;
         }
-        
         .f-contact-item:last-child { margin-bottom: 0; }
-        
-        .f-contact-item:hover { 
-            background: rgba(255, 87, 34, 0.1); 
-            border-color: var(--primary-orange); 
-            transform: translateX(5px); 
+        .f-contact-item:hover {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(251, 191, 36, 0.45);
+            transform: translateX(4px);
         }
 
-        .f-contact-item i { font-size: 1.3rem; width: 25px; text-align: center; }
-        
-        /* Individual Icon Colors */
-        .i-mail { color: #ef4444; }
-        .i-wa { color: #25D366; }
-        .i-yt { color: #ff0000; }
-        .i-tg { color: #0088cc; }
+        .f-contact-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .f-contact-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .f-contact-left i { font-size: 1.05rem; width: 22px; text-align: center; flex-shrink: 0; }
+        .f-contact-arrow { color: var(--text-secondary); font-size: 0.7rem; flex-shrink: 0; }
 
+        .i-mail { color: #f87171; }
+        .i-wa { color: #34d399; }
+        .i-yt { color: #ef4444; }
+        .i-tg { color: #38bdf8; }
+
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(5, 8, 17, 0.9);
+            padding: 22px 5%;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+        footer strong { color: var(--accent-gold-light); font-family: 'Oswald', sans-serif; font-size: 1rem; letter-spacing: 1px; }
     </style>
 </head>
 <body>
 
-    <!-- ================= HEADER (CLEAN & SIMPLE) ================= -->
     <header class="portal-header">
-        <div class="brand-container">
-            <div class="brand-name">STUDENT TUTORIAL</div>
-            <div class="brand-subtitle">EXPERT FACULTY TEAM</div>
+        <div class="header-left">
+            <div class="brand-container">
+                <div class="brand-name">LAKSHAY <span>TUTORIAL</span></div>
+                <div class="brand-subtitle">EXPERT FACULTY TEAM</div>
+            </div>
         </div>
-        <div class="nav-right-logo">
-            <div class="top-nav-logo-box"></div>
+        <div class="header-right">
+            <a href="index.html" class="home-pill-btn"><i class="fas fa-home"></i> HOME</a>
+            <div class="nav-right-logo" title="LAKSHAY TUTORIAL">
+                <div class="top-nav-logo-box"></div>
+            </div>
         </div>
     </header>
 
-    <!-- ================= THIN SUBJECT STRIP ================= -->
     <div class="category-sticky-container">
         <div class="category-scroll-wrapper">
             <div class="category-tabs" id="facultyTabs">
                 <div class="cat-tab active" onclick="filterFaculty('MATHEMATICS', this)">MATHEMATICS</div>
-                <div class="cat-tab" onclick="filterFaculty('SCIENCE', this)">SCIENCE</div>
-                <div class="cat-tab" onclick="filterFaculty('PHYSICS', this)">PHYSICS</div>
-                <div class="cat-tab" onclick="filterFaculty('CHEMISTRY', this)">CHEMISTRY</div>
-                <div class="cat-tab" onclick="filterFaculty('BIOLOGY', this)">BIOLOGY</div>
-                <div class="cat-tab" onclick="filterFaculty('ENGLISH', this)">ENGLISH</div>
-                <div class="cat-tab" onclick="filterFaculty('HINDI', this)">HINDI</div>
                 <div class="cat-tab" onclick="filterFaculty('REASONING', this)">REASONING</div>
+                <div class="cat-tab" onclick="filterFaculty('PHYSICS', this)">PHYSICS</div>
+                <div class="cat-tab" onclick="filterFaculty('BIOLOGY', this)">BIOLOGY</div>
+                <div class="cat-tab" onclick="filterFaculty('GS', this)">GS</div>
+                <div class="cat-tab" onclick="filterFaculty('ENGLISH', this)">ENGLISH</div>
+                <div class="cat-tab" onclick="filterFaculty('CHEMISTRY', this)">CHEMISTRY</div>
+                <div class="cat-tab" onclick="filterFaculty('HINDI', this)">HINDI</div>
             </div>
         </div>
     </div>
 
-    <!-- ================= MAIN CONTENT (DYNAMIC GRID) ================= -->
     <div class="faculties-container">
-        <div class="faculty-grid" id="facultyGrid">
-            <!-- Faculty Cards will be injected here via JavaScript -->
+        <div class="section-header">
+            <h2 id="facultyHeading">MATHEMATICS <span>FACULTY</span></h2>
+            <p>TAP ANY SUBJECT TAB ABOVE TO VIEW DEDICATED FACULTY</p>
         </div>
+
+        <div class="faculty-grid" id="facultyGrid"></div>
     </div>
 
+    <footer>
+        <strong>LAKSHAY TUTORIAL</strong><br>
+        <p style="margin-top: 6px;">THE PATH OF EXCELLENCE • EXPERT FACULTY TEAM</p>
+    </footer>
+
     <script>
-        // ================= JAVASCRIPT FACULTY DATA =================
         const faculties = [
             {
                 category: 'MATHEMATICS',
                 name: 'ABHINAY CHAUBEY',
-                subject: 'MATHEMATICS EXPERT',
+                subject: 'MATHEMATICS SPECIALIST',
                 exp: '3+ YEARS EXP.',
-                img: 'logo.png',
-                desc: 'Specialized in Arithmetic & Advanced Mathematics. Master of fast calculation and Vedic tricks.',
+                img: 'xc.png',
+                tags: ['ARITHMETIC', 'ADVANCE MATHS', 'SHORT TRICKS'],
+                desc: 'COMPLETE ARITHMETIC, ADVANCE MATHS & JNVST FOUNDATION WITH FAST CALCULATION TRICKS.',
                 email: 'abhinaychaubey83@gmail.com',
                 wa: '919670078465',
-                yt: 'https://youtube.com',
-                tg: 'https://telegram.org'
-            },
-            {
-                category: 'SCIENCE',
-                name: 'BHOLU CHAUBEY',
-                subject: 'SCIENCE & EVS EXPERT',
-                exp: '2+ YEARS EXP.',
-                img: 'bh.png',
-                desc: 'Detailed conceptual clarity in General Science and Environmental Studies for Board & Competitive exams.',
-                email: 'contact@studenttutorial.com',
-                wa: '910000000000',
-                yt: 'https://youtube.com',
-                tg: 'https://telegram.org'
-            },
-            {
-                category: 'PHYSICS',
-                name: 'PHYSICS EXPERT',
-                subject: 'PHYSICS FACULTY',
-                exp: '3+ YEARS EXP.',
-                img: 'm.png',
-                desc: 'Expert in Kinematics, Thermodynamics & Electromagnetism for 11th, 12th Boards & JEE/NEET.',
-                email: 'contact@studenttutorial.com',
-                wa: '910000000000',
-                yt: 'https://youtube.com',
-                tg: 'https://telegram.org'
-            },
-            {
-                category: 'CHEMISTRY',
-                name: 'CHEMISTRY EXPERT',
-                subject: 'CHEMISTRY FACULTY',
-                exp: '2+ YEARS EXP.',
-                img: 'm.png',
-                desc: 'Master of Organic, Inorganic, and Physical Chemistry concepts & complex reactions.',
-                email: 'contact@studenttutorial.com',
-                wa: '910000000000',
-                yt: 'https://youtube.com',
-                tg: 'https://telegram.org'
-            },
-            {
-                category: 'BIOLOGY',
-                name: 'BIOLOGY EXPERT',
-                subject: 'BIOLOGY FACULTY',
-                exp: '3+ YEARS EXP.',
-                img: 'm.png',
-                desc: 'In-depth knowledge of Botany and Zoology with clear diagrammatic explanations.',
-                email: 'contact@studenttutorial.com',
-                wa: '910000000000',
-                yt: 'https://youtube.com',
-                tg: 'https://telegram.org'
-            },
-            {
-                category: 'ENGLISH',
-                name: 'AMAN DUBEY',
-                subject: 'ENGLISH LANGUAGE EXPERT',
-                exp: '2+ YEARS EXP.',
-                img: 'm.png',
-                desc: 'Grammar, Vocabulary, and Literature expert. Helping students score 100/100 in English.',
-                email: 'contact@studenttutorial.com',
-                wa: '910000000000',
-                yt: 'https://youtube.com',
-                tg: 'https://telegram.org'
-            },
-            {
-                category: 'HINDI',
-                name: 'VIKRAM SIR',
-                subject: 'HINDI VYAKARAN',
-                exp: '3+ YEARS EXP.',
-                img: 'm.png',
-                desc: 'Hindi Literature and Vyakaran specialist for Board exams and competitive level.',
-                email: 'contact@studenttutorial.com',
-                wa: '910000000000',
-                yt: 'https://youtube.com',
+                yt: 'https://www.youtube.com/@abhinaypratapmaths',
                 tg: 'https://telegram.org'
             },
             {
                 category: 'REASONING',
-                name: 'RAHUL SIR',
+                name: 'ABHINAY CHAUBEY',
                 subject: 'REASONING & MENTAL ABILITY',
+                exp: '3+ YEARS EXP.',
+                img: 'xc.png',
+                tags: ['VERBAL', 'NON-VERBAL', '5-SEC LOGIC'],
+                desc: 'VERBAL, NON-VERBAL REASONING & JNVST MENTAL ABILITY WITH 5-SECOND SHORTCUT LOGIC.',
+                email: 'abhinaychaubey83@gmail.com',
+                wa: '919670078465',
+                yt: 'https://www.youtube.com/@abhinaypratapmaths',
+                tg: 'https://telegram.org'
+            },
+            {
+                category: 'PHYSICS',
+                name: 'ABHINAY CHAUBEY',
+                subject: 'PHYSICS FACULTY',
+                exp: '3+ YEARS EXP.',
+                img: 'xc.png',
+                tags: ['CONCEPTS', 'NUMERICALS', 'BOARD & ENTRANCE'],
+                desc: 'CLEAR CONCEPTUAL & NUMERICAL APPROACH FOR PHYSICS IN BOARDS & ENTRANCE EXAMS.',
+                email: 'abhinaychaubey83@gmail.com',
+                wa: '919670078465',
+                yt: 'https://www.youtube.com/@abhinaypratapmaths',
+                tg: 'https://telegram.org'
+            },
+            {
+                category: 'BIOLOGY',
+                name: 'BHOLU CHAUBEY',
+                subject: 'BIOLOGY SPECIALIST',
+                exp: 'M.A. POL. SCI.',
+                img: 'bh.jpg',
+                tags: ['NCERT BASED', 'DIAGRAMS', 'REVISION NOTES'],
+                desc: 'COMPLETE BIOLOGY PREPARATION WITH DIAGRAMS, NCERT CONCEPTS & EXAM NOTES.',
+                email: 'abhinaychaubey83@gmail.com',
+                wa: '919670078465',
+                yt: 'https://www.youtube.com/@abhinaypratapmaths',
+                tg: 'https://telegram.org'
+            },
+            {
+                category: 'GS',
+                name: 'BHOLU CHAUBEY',
+                subject: 'GENERAL STUDIES (GS) EXPERT',
+                exp: 'M.A. POL. SCI.',
+                img: 'bh.jpg',
+                tags: ['POLITY & HISTORY', 'GEOGRAPHY', 'STATIC GK'],
+                desc: 'POLITY, HISTORY, GEOGRAPHY, ECONOMICS, BIOLOGY & STATIC GK WITH MEMORY TRICKS.',
+                email: 'abhinaychaubey83@gmail.com',
+                wa: '919670078465',
+                yt: 'https://www.youtube.com/@abhinaypratapmaths',
+                tg: 'https://telegram.org'
+            },
+            {
+                category: 'ENGLISH',
+                name: 'AMAN DUBEY SIR',
+                subject: 'ENGLISH LANGUAGE & GRAMMAR',
                 exp: '2+ YEARS EXP.',
-                img: 'm.png',
-                desc: 'Master in logical reasoning, puzzles, and JNVST Mental Ability test preparations.',
-                email: 'contact@studenttutorial.com',
-                wa: '910000000000',
-                yt: 'https://youtube.com',
+                img: 's.png',
+                tags: ['GRAMMAR', 'VOCABULARY', 'LITERATURE'],
+                desc: 'GRAMMAR RULES, VOCABULARY, COMPREHENSION & LITERATURE FOR HIGH BOARD SCORES.',
+                email: 'abhinaychaubey83@gmail.com',
+                wa: '919670078465',
+                yt: 'https://www.youtube.com/@abhinaypratapmaths',
+                tg: 'https://telegram.org'
+            },
+            {
+                category: 'CHEMISTRY',
+                name: 'CHEMISTRY SIR',
+                subject: 'CHEMISTRY FACULTY',
+                exp: '2+ YEARS EXP.',
+                img: 's.png',
+                tags: ['PHYSICAL', 'ORGANIC', 'INORGANIC'],
+                desc: 'PHYSICAL, ORGANIC & INORGANIC CHEMISTRY CONCEPTS, EQUATIONS & REACTIONS.',
+                email: 'abhinaychaubey83@gmail.com',
+                wa: '919670078465',
+                yt: 'https://www.youtube.com/@abhinaypratapmaths',
+                tg: 'https://telegram.org'
+            },
+            {
+                category: 'HINDI',
+                name: 'HINDI SIR',
+                subject: 'HINDI LITERATURE & VYAKARAN',
+                exp: '3+ YEARS EXP.',
+                img: 's.png',
+                tags: ['VYAKARAN', 'SAHITYA', 'BOARD WRITING'],
+                desc: 'COMPLETE HINDI VYAKARAN, SAHITYA & BOARD EXAM WRITING GUIDANCE.',
+                email: 'abhinaychaubey83@gmail.com',
+                wa: '919670078465',
+                yt: 'https://www.youtube.com/@abhinaypratapmaths',
                 tg: 'https://telegram.org'
             }
         ];
@@ -310,69 +530,81 @@
             const grid = document.getElementById('facultyGrid');
             grid.innerHTML = "";
 
-            if(filteredList.length === 0) {
-                grid.innerHTML = `<p style="color:var(--text-dim); text-align:center; width:100%; font-size:1.2rem;">No faculties found in this category.</p>`;
+            if (filteredList.length === 0) {
+                grid.innerHTML = `<p style="color:var(--text-secondary); text-align:center; width:100%; font-size:1rem; font-weight:700;">NO FACULTY FOUND FOR THIS SUBJECT.</p>`;
                 return;
             }
 
             filteredList.forEach((f, index) => {
                 const delay = index * 0.05;
+                const tagsHtml = (f.tags || []).map(t => `<span class="faculty-mini-tag">${t}</span>`).join('');
+
                 grid.innerHTML += `
                 <div class="faculty-card" style="animation: fadeIn 0.4s ease forwards ${delay}s; opacity:0;">
+                    <span class="faculty-top-pill"><i class="fas fa-chalkboard-teacher"></i> ${f.category}</span>
+
                     <div class="faculty-img-wrapper">
-                        <!-- Strict images fallback rule -->
-                        <img src="${f.img}" alt="${f.name}" class="faculty-img" onerror="this.src='m.png'">
+                        <img src="${f.img}" alt="${f.name}" class="faculty-img" onerror="this.src='s.png'">
                         <div class="exp-badge">${f.exp}</div>
                     </div>
-                    <div class="faculty-details">
+
+                    <div>
                         <h3 class="faculty-name">${f.name}</h3>
                         <p class="faculty-subject">${f.subject}</p>
                         <p class="faculty-desc">${f.desc}</p>
-                    </div>
-                    
-                    <!-- NEW LIST-STYLE CONTACT SECTION -->
-                    <div class="faculty-contact-box">
-                        <h4 class="contact-heading">CONTACT US</h4>
-                        
-                        <a href="mailto:${f.email}" class="f-contact-item">
-                            <i class="fas fa-envelope i-mail"></i>
-                            <span>${f.email}</span>
-                        </a>
-                        
-                        <a href="https://wa.me/${f.wa}" target="_blank" class="f-contact-item">
-                            <i class="fab fa-whatsapp i-wa"></i>
-                            <span>+91 ${f.wa}</span>
-                        </a>
-                        
-                        <a href="${f.yt}" target="_blank" class="f-contact-item">
-                            <i class="fab fa-youtube i-yt"></i>
-                            <span>YouTube Channel</span>
-                        </a>
-                        
-                        <a href="${f.tg}" target="_blank" class="f-contact-item">
-                            <i class="fab fa-telegram-plane i-tg"></i>
-                            <span>Telegram Group</span>
-                        </a>
+                        <div class="faculty-tags-row">${tagsHtml}</div>
                     </div>
 
+                    <div class="faculty-contact-box">
+                        <h4 class="contact-heading">CONTACT FACULTY</h4>
+
+                        <a href="mailto:${f.email}" class="f-contact-item">
+                            <div class="f-contact-left">
+                                <i class="fas fa-envelope i-mail"></i>
+                                <span>${f.email}</span>
+                            </div>
+                            <i class="fas fa-chevron-right f-contact-arrow"></i>
+                        </a>
+
+                        <a href="https://wa.me/${f.wa}" target="_blank" class="f-contact-item">
+                            <div class="f-contact-left">
+                                <i class="fab fa-whatsapp i-wa"></i>
+                                <span>+91 ${f.wa}</span>
+                            </div>
+                            <i class="fas fa-chevron-right f-contact-arrow"></i>
+                        </a>
+
+                        <a href="${f.yt}" target="_blank" class="f-contact-item">
+                            <div class="f-contact-left">
+                                <i class="fab fa-youtube i-yt"></i>
+                                <span>YOUTUBE CHANNEL</span>
+                            </div>
+                            <i class="fas fa-chevron-right f-contact-arrow"></i>
+                        </a>
+
+                        <a href="${f.tg}" target="_blank" class="f-contact-item">
+                            <div class="f-contact-left">
+                                <i class="fab fa-telegram-plane i-tg"></i>
+                                <span>TELEGRAM GROUP</span>
+                            </div>
+                            <i class="fas fa-chevron-right f-contact-arrow"></i>
+                        </a>
+                    </div>
                 </div>`;
             });
         }
 
         function filterFaculty(category, element) {
-            // Update Active Tab
             const tabs = document.getElementById('facultyTabs').children;
-            for(let i = 0; i < tabs.length; i++) {
-                tabs[i].classList.remove('active');
-            }
-            element.classList.add('active');
+            for (let i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+            if (element) element.classList.add('active');
 
-            // Filter Data
+            document.getElementById('facultyHeading').innerHTML = `${category} <span>FACULTY</span>`;
+
             const filtered = faculties.filter(f => f.category === category);
             renderFaculties(filtered);
         }
 
-        // Initialize directly with "MATHEMATICS" on page load
         document.addEventListener('DOMContentLoaded', () => {
             const tabs = document.getElementById('facultyTabs').children;
             filterFaculty('MATHEMATICS', tabs[0]);

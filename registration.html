@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Number System - Smart Board Slider</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --brand-red: #dc2626;
+            --brand-dark: #1e293b;
+            --brand-blue: #1e40af;
+            --bg-color: #f8fafc;
+            --text-color: #0f172a;
+            --tag-bg: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { background-color: #000; overflow: hidden; }
+
+        /* --- PPT CONTAINER --- */
+        #presentation-container {
+            width: 100vw;
+            height: 100vh;
+            background: var(--bg-color);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- SLIDE STYLE (16:9 Aspect Ratio) --- */
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            background: #ffffff;
+            position: absolute;
+            top: 0; left: 0;
+            padding: 2% 4%;
+            border: 8px solid var(--brand-red);
+        }
+
+        .slide.active { display: flex; animation: fadeIn 0.4s ease-in-out; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+
+        /* --- HEADER --- */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--brand-red);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .slide-header .logo { width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--brand-red); object-fit: contain; }
+        .slide-header .title { font-size: 2.5rem; font-weight: 900; color: var(--brand-dark); text-transform: uppercase; }
+        .slide-header .slide-num { font-size: 1.8rem; font-weight: 900; background: var(--brand-red); color: #fff; padding: 10px 25px; border-radius: 12px; }
+
+        /* --- CONTENT AREA (SMART BOARD SIZES) --- */
+        .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; position: relative; }
+        
+        .question-block { margin-bottom: 30px; }
+        .q-text-en { font-size: 2.8rem; font-weight: 800; color: var(--text-color); line-height: 1.4; display: flex; align-items: flex-start; }
+        .q-number { color: var(--brand-red); width: 80px; flex-shrink: 0; }
+        
+        .tag-wrapper { margin-left: 80px; margin-top: 10px; margin-bottom: 25px; }
+        .exam-tag { background: var(--tag-bg); color: #fff; font-size: 1.2rem; font-weight: 900; padding: 5px 20px; border-radius: 15px 0 15px 0; text-transform: uppercase; }
+
+        .options { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 25px; 
+            margin-left: 80px; 
+            font-size: 2.4rem; 
+            font-weight: 700; 
+            color: var(--brand-blue); 
+        }
+
+        /* --- SOLUTION AREA --- */
+        .btn-show-sol {
+            margin-top: 40px; margin-left: 80px;
+            background: var(--brand-dark); color: #fff;
+            border: none; padding: 15px 30px; font-size: 1.5rem; font-weight: 800; border-radius: 10px; cursor: pointer; transition: 0.3s;
+            display: inline-flex; align-items: center; gap: 10px; width: fit-content;
+        }
+        .btn-show-sol:hover { background: var(--brand-red); }
+
+        .slide-solution {
+            margin-top: 30px; margin-left: 80px; padding: 25px;
+            background: #e0f2fe; border-left: 8px solid #0284c7; border-radius: 12px;
+            font-size: 2rem; font-weight: 700; color: #0f172a;
+            display: none; /* Hidden by default */
+            animation: slideDown 0.3s ease-out;
+        }
+        .slide-solution.show { display: block; }
+        .slide-solution .sol-header { color: #0284c7; font-size: 2.2rem; font-weight: 900; margin-bottom: 10px; display: flex; gap: 15px; }
+        .slide-solution .sol-ans { background: #0284c7; color: #fff; padding: 2px 15px; border-radius: 8px; }
+
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- FOOTER --- */
+        .slide-footer {
+            border-top: 4px solid var(--brand-red);
+            padding-top: 15px; display: flex; justify-content: space-between;
+            font-size: 1.5rem; font-weight: 900; color: var(--brand-blue); text-transform: uppercase;
+        }
+        .slide-footer .right-foot { color: var(--brand-red); }
+
+        /* --- FLOATING CONTROLS (UI) --- */
+        .ui-controls {
+            position: fixed; bottom: 30px; right: 30px; z-index: 1000;
+            display: flex; gap: 15px;
+        }
+        .ui-btn {
+            background: var(--brand-red); color: white; border: none;
+            width: 60px; height: 60px; border-radius: 50%;
+            font-size: 1.5rem; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: flex; justify-content: center; align-items: center;
+        }
+        .ui-btn:hover { transform: scale(1.1); }
+        .ui-btn.pdf-btn { width: auto; border-radius: 30px; padding: 0 25px; font-weight: 800; background: var(--brand-dark); }
+
+        /* --- WATERMARK --- */
+        .watermark-bg {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 10rem; font-weight: 900; color: rgba(0,0,0,0.03); white-space: nowrap; pointer-events: none; z-index: 0;
+        }
+
+        /* --- HIDE RAW DATA --- */
+        #raw-data { display: none; }
+
+        /* ================= PRINT TO PDF SETTINGS ================= */
+        @media print {
+            @page { size: landscape; margin: 0; }
+            body { overflow: visible; background: #fff; }
+            .ui-controls { display: none !important; }
+            #presentation-container { display: block; width: 100%; height: auto; background: none; }
+            
+            .slide {
+                position: relative;
+                display: flex !important;
+                page-break-after: always;
+                page-break-inside: avoid;
+                width: 100vw;
+                height: 100vh;
+                border: 10px solid var(--brand-red);
+                animation: none;
+            }
+            .btn-show-sol { display: none !important; } /* Hide button in PDF */
+            .slide-solution { display: block !important; } /* Always show answer in PDF */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONTROLS FOR SMART BOARD -->
+    <div class="ui-controls no-print">
+        <button class="ui-btn" onclick="prevSlide()" title="Previous (Left Arrow)"><i class="fas fa-chevron-left"></i></button>
+        <button class="ui-btn" onclick="nextSlide()" title="Next (Right Arrow)"><i class="fas fa-chevron-right"></i></button>
+        <button class="ui-btn pdf-btn" onclick="window.print()"><i class="fas fa-print" style="margin-right:8px;"></i> SAVE PDF</button>
+    </div>
+
+    <!-- THIS CONTAINER WILL HOLD THE DYNAMIC SLIDES -->
+    <div id="presentation-container"></div>
+
+    <!-- RAW DATA: Aap apna A4 wala HTML (<div class="question-block"> aur <div class="solution-block">) future mein yahan paste kar sakte hain. -->
+    <div id="raw-data">
+        <!-- QUESTIONS -->
+        <div id="raw-questions">
+            <div class="question-block">
+                <div class="q-text-en"><span class="q-number">1.</span> <div>What is the difference between the place value and face value of 5 in the number 65432?</div></div>
+                <div class="tag-wrapper"><span class="exam-tag">JNV 2025</span></div>
+                <div class="options"><div>(a) 4995</div><div>(b) 5000</div><div>(c) 4950</div><div>(d) 5005</div></div>
+            </div>
+            <div class="question-block">
+                <div class="q-text-en"><span class="q-number">2.</span> <div>Find the smallest 5-digit number formed by using the digits 0, 2, 4, 6, 8 only once.</div></div>
+                <div class="tag-wrapper"><span class="exam-tag">JNV 2024</span></div>
+                <div class="options"><div>(a) 02468</div><div>(b) 20468</div><div>(c) 24068</div><div>(d) 86420</div></div>
+            </div>
+            <div class="question-block">
+                <div class="q-text-en"><span class="q-number">3.</span> <div>Find the greatest 5-digit number formed using the digits 1, 3, 5, 7, 9 only once.</div></div>
+                <div class="tag-wrapper"><span class="exam-tag">JNV 2023</span></div>
+                <div class="options"><div>(a) 13579</div><div>(b) 97531</div><div>(c) 95731</div><div>(d) 97351</div></div>
+            </div>
+            <div class="question-block">
+                <div class="q-text-en"><span class="q-number">4.</span> <div>What is the difference between the greatest and smallest 5-digit numbers using 0, 1, 2, 3, 4?</div></div>
+                <div class="tag-wrapper"><span class="exam-tag">JNVST PYQ</span></div>
+                <div class="options"><div>(a) 32976</div><div>(b) 43210</div><div>(c) 32967</div><div>(d) 31976</div></div>
+            </div>
+            <div class="question-block">
+                <div class="q-text-en"><span class="q-number">5.</span> <div>Which of the following is the smallest prime number?</div></div>
+                <div class="tag-wrapper"><span class="exam-tag">JNV 2022</span></div>
+                <div class="options"><div>(a) 0</div><div>(b) 1</div><div>(c) 2</div><div>(d) 3</div></div>
+            </div>
+            <div class="question-block">
+                <div class="q-text-en"><span class="q-number">6.</span> <div>What is the Roman numeral for 55?</div></div>
+                <div class="tag-wrapper"><span class="exam-tag">IMPORTANT</span></div>
+                <div class="options"><div>(a) XLV</div><div>(b) L</div><div>(c) LV</div><div>(d) VL</div></div>
+            </div>
+            <div class="question-block">
+                <div class="q-text-en"><span class="q-number">7.</span> <div>The successor of 9999 is:</div></div>
+                <div class="tag-wrapper"><span class="exam-tag">JNV 2021</span></div>
+                <div class="options"><div>(a) 9998</div><div>(b) 10000</div><div>(c) 10001</div><div>(d) 99999</div></div>
+            </div>
+            <div class="question-block">
+                <div class="q-text-en"><span class="q-number">8.</span> <div>The predecessor of 100000 is:</div></div>
+                <div class="tag-wrapper"><span class="exam-tag">JNVST CLASS 6</span></div>
+                <div class="options"><div>(a) 9999</div><div>(b) 99999</div><div>(c) 100001</div><div>(d) 999999</div></div>
+            </div>
+            <div class="question-block">
+                <div class="q-text-en"><span class="q-number">9.</span> <div>How many prime numbers are there between 1 and 20?</div></div>
+                <div class="tag-wrapper"><span class="exam-tag">JNV 2020</span></div>
+                <div class="options"><div>(a) 7</div><div>(b) 8</div><div>(c) 9</div><div>(d) 10</div></div>
+            </div>
+            <div class="question-block">
+                <div class="q-text-en"><span class="q-number">10.</span> <div>What is the place value of 8 in 187654?</div></div>
+                <div class="tag-wrapper"><span class="exam-tag">JNVST PYQ</span></div>
+                <div class="options"><div>(a) 800</div><div>(b) 8000</div><div>(c) 80000</div><div>(d) 800000</div></div>
+            </div>
+        </div>
+
+        <!-- SOLUTIONS -->
+        <div id="raw-solutions">
+            <div class="solution-block"><div class="sol-header">Sol 1. <span class="sol-ans">(a)</span></div><div class="sol-text">Place value of 5 is 5000. Face value of 5 is 5. Difference = 5000 - 5 = 4995.</div></div>
+            <div class="solution-block"><div class="sol-header">Sol 2. <span class="sol-ans">(b)</span></div><div class="sol-text">To form the smallest number, start with the smallest non-zero digit (1), then 0. So, 10359.</div></div>
+            <div class="solution-block"><div class="sol-header">Sol 3. <span class="sol-ans">(b)</span></div><div class="sol-text">For greatest number, arrange digits in descending order: 9, 7, 5, 3, 1 -> 97531.</div></div>
+            <div class="solution-block"><div class="sol-header">Sol 4. <span class="sol-ans">(a)</span></div><div class="sol-text">Greatest: 43210. Smallest: 10234. Difference = 43210 - 10234 = 32976.</div></div>
+            <div class="solution-block"><div class="sol-header">Sol 5. <span class="sol-ans">(c)</span></div><div class="sol-text">2 is the smallest prime number and the only even prime number.</div></div>
+            <div class="solution-block"><div class="sol-header">Sol 6. <span class="sol-ans">(c)</span></div><div class="sol-text">In Roman numerals, 50 is L and 5 is V. So, 55 is written as LV.</div></div>
+            <div class="solution-block"><div class="sol-header">Sol 7. <span class="sol-ans">(b)</span></div><div class="sol-text">Successor is the next number (Number + 1). 9999 + 1 = 10000.</div></div>
+            <div class="solution-block"><div class="sol-header">Sol 8. <span class="sol-ans">(b)</span></div><div class="sol-text">Predecessor is the previous number (Number - 1). 100000 - 1 = 99999.</div></div>
+            <div class="solution-block"><div class="sol-header">Sol 9. <span class="sol-ans">(b)</span></div><div class="sol-text">Prime numbers between 1 and 20 are: 2, 3, 5, 7, 11, 13, 17, 19. Total = 8.</div></div>
+            <div class="solution-block"><div class="sol-header">Sol 10. <span class="sol-ans">(c)</span></div><div class="sol-text">In 187654, 8 is in the ten-thousands place. Place value = 8 × 10000 = 80000.</div></div>
+        </div>
+    </div>
+
+    <!-- SCRIPT FOR SMART BOARD LOGIC -->
+    <script>
+        let currentSlideIndex = 0;
+        let slides = [];
+
+        window.onload = function() {
+            const rawQs = document.querySelectorAll('#raw-questions .question-block');
+            const rawSols = document.querySelectorAll('#raw-solutions .solution-block');
+            const container = document.getElementById('presentation-container');
+
+            if(rawQs.length === 0) {
+                container.innerHTML = "<h1 style='color:red;'>No questions found in raw-data!</h1>";
+                return;
+            }
+
+            // Generate Slides Dynamically from Raw HTML
+            rawQs.forEach((qNode, index) => {
+                let slide = document.createElement('div');
+                slide.className = 'slide';
+                if(index === 0) slide.classList.add('active');
+
+                // Watermark
+                let wm = document.createElement('div');
+                wm.className = 'watermark-bg';
+                wm.innerText = 'EXAMEDGE ONLINE';
+                slide.appendChild(wm);
+
+                // Header
+                let header = document.createElement('div');
+                header.className = 'slide-header';
+                header.innerHTML = `
+                    <img src="qq.png" class="logo" alt="Logo" onerror="this.style.display='none'"> 
+                    <div class="title">Number System - JNVST VI</div> 
+                    <div class="slide-num">Q. ${index + 1} / ${rawQs.length}</div>
+                `;
+                slide.appendChild(header);
+
+                // Body (Question)
+                let body = document.createElement('div');
+                body.className = 'slide-body';
+                body.appendChild(qNode.cloneNode(true)); // Copy exact question HTML
+
+                // Solution Toggle Logic
+                if(rawSols[index]) {
+                    let btn = document.createElement('button');
+                    btn.className = 'btn-show-sol no-print';
+                    btn.innerHTML = '<i class="fas fa-lightbulb"></i> Show Answer & Solution';
+                    
+                    let solDiv = document.createElement('div');
+                    solDiv.className = 'slide-solution';
+                    solDiv.appendChild(rawSols[index].cloneNode(true)); // Copy exact solution HTML
+
+                    btn.onclick = function() {
+                        solDiv.classList.toggle('show');
+                        if(solDiv.classList.contains('show')){
+                            btn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Solution';
+                        } else {
+                            btn.innerHTML = '<i class="fas fa-lightbulb"></i> Show Answer & Solution';
+                        }
+                    };
+
+                    body.appendChild(btn);
+                    body.appendChild(solDiv);
+                }
+
+                slide.appendChild(body);
+
+                // Footer
+                let footer = document.createElement('div');
+                footer.className = 'slide-footer';
+                footer.innerHTML = `<span>AP Mathematics</span> <span class="right-foot">By Abhinay Chaubey</span>`;
+                slide.appendChild(footer);
+
+                container.appendChild(slide);
+            });
+
+            slides = document.querySelectorAll('.slide');
+        };
+
+        // Navigation Functions
+        function showSlide(index) {
+            if (index < 0 || index >= slides.length) return;
+            slides[currentSlideIndex].classList.remove('active');
+            
+            // Hide solution on the old slide when moving away
+            let oldSol = slides[currentSlideIndex].querySelector('.slide-solution');
+            let oldBtn = slides[currentSlideIndex].querySelector('.btn-show-sol');
+            if(oldSol) { 
+                oldSol.classList.remove('show'); 
+                oldBtn.innerHTML = '<i class="fas fa-lightbulb"></i> Show Answer & Solution';
+            }
+
+            currentSlideIndex = index;
+            slides[currentSlideIndex].classList.add('active');
+        }
+
+        function nextSlide() { showSlide(currentSlideIndex + 1); }
+        function prevSlide() { showSlide(currentSlideIndex - 1); }
+
+        // Keyboard Controls for Smart Board
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (event.key === ' ') {
+                // Spacebar reveals the answer
+                event.preventDefault();
+                let currentBtn = slides[currentSlideIndex].querySelector('.btn-show-sol');
+                if(currentBtn) currentBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
